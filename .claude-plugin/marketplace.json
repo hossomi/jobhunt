@@ -1,0 +1,13 @@
+{
+  "name": "jobhunt",
+  "owner": {
+    "name": "jobhunt"
+  },
+  "plugins": [
+    {
+      "name": "jobhunt",
+      "source": "./",
+      "description": "Build resumes, find jobs from curated sources and match jobs to your best skills."
+    }
+  ]
+}
