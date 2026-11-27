@@ -15,6 +15,7 @@ Each file holds a single Markdown table whose header uses the field labels of th
 - **Lists:** `, `-separated (`Java, Kafka`)
 - **Boolean:** `Yes` / `No`
 - **Dates:** `YYYY-MM-DD`
+- **URLs:**: a link with the domain as text (`[jobs.lever.co](https://jobs.lever.co/zippi)`). When reading, the value is the link target. Plain URLs typed by the user are also accepted.
 - **Line breaks:** `<br>`. `|` is escaped as `\|`.
 - Empty cell = no value.
 

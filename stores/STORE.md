@@ -20,9 +20,9 @@ Key: `name` (unique, matched ignoring case and repeated whitespace).
 | Field         | Label       | Type    | Owner  | Values / default | Description                                                                          |
 | ------------- | ----------- | ------- | ------ | ---------------- | ------------------------------------------------------------------------------------ |
 | `name`        | Name        | text    | user   |                  | Company name.                                                                        |
-| `website`     | Website     | text    | user   |                  | Company website URL.                                                                 |
-| `careers_url` | Careers URL | text    | user   |                  | Careers page or ATS job board URL.                                                   |
-| `active`      | Status      | boolean | user   | Default: `true`  | Whether the company is searched and counted.                                         |
+| `website`     | Website     | text    | system |                  | Company website URL.                                                                 |
+| `careers_url` | Careers URL | text    | system |                  | Careers page or ATS job board URL.                                                   |
+| `active`      | Active      | boolean | user   | Default: `true`  | Whether the company is searched and counted.                                         |
 | `remarks`     | Remarks     | text    | system |                  | Business, country, area, founding date, employee reviews and other relevant remarks. |
 
 ### Job

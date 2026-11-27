@@ -23,12 +23,9 @@ The jobs, skill ranking and company profiles are kept in a **store** that you ca
 - `resume-build`: built resumes from a free-form candidate profile.
 
 **Jobs:**
-- `jobs-find`: find jobs from curated company careers pages and aggregators.
+- `jobs-find`: find jobs from curated company careers pages and aggregators, and generate short profiles of their companies.
 - `jobs-skills`: rank hard skills most required by jobs.
 - `jobs-match`: match jobs against the candidate's skills.
-
-**Sources:**
-- `sources-profile`: generate short company profiles.
 
 ## Requirements
 

@@ -1,0 +1,42 @@
+store = "markdown"
+
+[stores.markdown]
+data_dir = "data"
+
+[resume]
+languages = ["en", "pt"]
+
+[search]
+roles = []
+hiring_locations = []
+max_post_age = 6 # months
+
+# Aggregators: searched for every role and hiring location. Remove a line to disable it.
+[sources.aggregators]
+gupy = "https://portal.gupy.io/api/job-search/jobs?jobName={role}&workplaceType=remote&limit=100&offset={offset}"
+linkedin = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords={role}&location={hiring_location}&f_WT=2&f_TPR=r{seconds}&start={start}"
+himalayas = "https://himalayas.app/jobs/api/search?q={role}&country={hiring_location}&sort=recent&page={page}"
+
+# ATS job boards: used for companies whose careers URL is on that ATS.
+[sources.ats]
+greenhouse = "https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true"
+lever = "https://api.lever.co/v0/postings/{company}?mode=json&skip={offset}"
+ashby = "https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true"
+workable = "https://www.workable.com/api/accounts/{subdomain}?details=true"
+smartrecruiters = "https://api.smartrecruiters.com/v1/companies/{company}/postings?limit=100&offset={offset}"
+recruitee = "https://{company}.recruitee.com/api/offers/"
+personio = "https://{company}.jobs.personio.de/xml?language=en"
+teamtailor = "https://{company}.teamtailor.com/jobs.rss?per_page=200"
+pinpoint = "https://{company}.pinpointhq.com/postings.json"
+gem = "https://api.gem.com/job_board/v0/{board}/job_posts/"
+polymer = "https://api.polymer.co/v1/hire/organizations/{slug}/jobs"
+breezy = "https://{company}.breezy.hr/json"
+bamboohr = "https://{company}.bamboohr.com/careers/list"
+rippling = "https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs"
+manatal = "https://www.careers-page.com/api/v1.0/c/{slug}/jobs/"
+
+# ATS with more complex APIs can be defined separately.
+[sources.ats.workday]
+method = "POST"
+url = "https://{tenant}.wd{N}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs"
+body = '{"limit": 20, "offset": {offset}, "searchText": "{role}", "appliedFacets": {}}'
