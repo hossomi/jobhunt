@@ -1,6 +1,6 @@
 # Markdown tables store
 
-Implements the [store contract](../STORE.md) with one Markdown file per entity in `<workspace>/<data_dir>/` (`data_dir` from `[stores.markdown]` in `jobhunt.toml`, default `data`):
+Implements the [store contract](../STORE.md) with one Markdown file per entity in `<root>/<data_dir>/` (`data_dir` from `[stores.markdown]` in `jobhunt.toml`, default `data`):
 
 | Entity       | File               |
 | ------------ | ------------------ |

@@ -4,7 +4,13 @@ store = "markdown"
 data_dir = "data"
 
 [resume]
-languages = ["en", "pt"]
+locales = ["en", "pt"]
+
+# Contact info: move to jobhunt.local.toml and gitignore it to avoid publishing your personal info to the internet.
+[contact]
+phone = "+55 (99) 99999-9999"
+email = "contact@company.com"
+url = "https://my-company.com"
 
 [search]
 roles = []

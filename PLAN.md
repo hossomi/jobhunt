@@ -2,7 +2,7 @@
 
 ## Context
 A Claude Code plugin that takes a candidate from a free-form profile to reviewed, matched job postings:
-resumes (JSON + PDF, multiple languages), job collection from curated companies/aggregators, company summaries,
+resumes (YAML + PDF, multiple languages), job collection from curated companies/aggregators, company summaries,
 a hard-skill ranking, and a job<->candidate match score. Job-related data lives in a pluggable **store** (Markdown
 tables or Notion) that is the source of truth, so user edits there drive the next runs. Built fresh (job-hunter at
 `D:\Projetos\job-hunter` is only a reference), Claude Code first, following portable rules so claude.ai can be added later.
@@ -12,9 +12,9 @@ tables or Notion) that is the source of truth, so user edits there drive the nex
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Stores           | Platform-neutral data model; two stores: **Markdown tables** (local files) and **Notion** (official hosted MCP, OAuth). Store holds job-related data only (companies, jobs, ranking, match %) |
 | Scripts          | Python >=3.11, **stdlib only** (config in TOML via `tomllib`), run from a venv in Claude Code                                                                                                 |
-| PDF              | Typst via `pip install typst`; template reads resume JSON (`json(sys.inputs.data)`)                                                                                                           |
+| PDF              | Typst via `pip install typst`; template reads resume YAML (`yaml(bytes(sys.inputs.data))`)                                                                                                    |
 | Target           | Claude Code; portable design: I/O through MCP/built-in tools, scripts are pure computation                                                                                                    |
-| Candidate skills | Read from the canonical resume JSON (`skills[].keywords`) in the workspace; never stored in a store; no alias data                                                                            |
+| Candidate skills | Read from the canonical resume YAML (`skills[].keywords`) in the workspace; never stored in a store; no alias data                                                                            |
 | Company details  | WebSearch + WebFetch; Firecrawl scrape only as fallback                                                                                                                                       |
 | Skill names      | `resume-build`, `jobs-find` (includes company profiles), `jobs-skills`, `jobs-match` (+ `init`, `run`)                                                                                        |
 | Test workspace   | `D:\Projetos\jobhunt\.workspace\` (gitignored)                                                                                                                                                |
@@ -22,7 +22,7 @@ tables or Notion) that is the source of truth, so user edits there drive the nex
 | Git              | Local repo only; commit only when asked                                                                                                                                                       |
 
 Only fully remote jobs are searched (not configurable). Defaults (changeable in `jobhunt.toml`): post age 6 months, languages `en`,`pt`; contact info (phone/email/url)
-only from env/`.env`, never written to a store or repo files; match % = required skills the candidate has / total required skills.
+only from env vars (`CONTACT_*`), then `[contact]` in `jobhunt.local.toml`, then `jobhunt.toml` (read by `render.py` only), never written to a store or repo files; match % = required skills the candidate has / total required skills.
 
 Test companies (one per access type): Zippi (Lever), Sardine (Ashby), Customer.io (Greenhouse), Bemobi (Gupy, scrape),
 Sympla (inhire, custom page). Plus aggregator Himalayas (public API).
@@ -39,7 +39,7 @@ stores/markdown/STORE.md              # Markdown tables store; reads and writes 
 stores/notion/STORE.md            # Notion store via the Notion MCP (mapping table + operations)
 requirements.txt                      # typst
 tests/  (unittest) + tests/fixtures/  # synthetic data only
-.workspace/  (gitignored)             # jobhunt.toml, profile.md, .env, .venv/, resumes/, data/
+.workspace/  (gitignored)             # jobhunt.toml, jobhunt.local.toml, profile.md, .venv/, resumes/, data/
 README.md  CLAUDE.md  .gitignore
 ```
 Lean approach (revised after step 1): the LLM handles environment setup, config and reads from SKILL.md instructions; no
@@ -84,11 +84,11 @@ Skills are tested on the Markdown store (no external setup); the Notion store ge
 0. **Prerequisites** - Python >=3.11 (`winget install Python.Python.3.12`, you approve/run); confirm Firecrawl tools present. Verify: `python --version`.
 1. **Scaffold + Markdown store** - git init, dev venv + `requirements.txt`, plugin/marketplace manifests, `.gitignore` (`.venv/`, `.workspace/`, `.env`), README/CLAUDE.md, `stores/STORE.md` (data model + operations), `stores/markdown/upsert.py` + `STORE.md`. Verify: unit tests for upsert.py (escaping, upsert keeps user cells, invalid input writes nothing, fields in sync with STORE.md); `import typst` in venv; `claude --plugin-dir D:\Projetos\jobhunt` lists `/jobhunt:*` skills.
 2. **`/jobhunt:init`** - create workspace venv, interview (store, roles, languages, hiring location, post age), write `jobhunt.toml`, run the store init, import companies seed (5 test companies). Verify: `.workspace/data/companies.md` with 5 rows; re-run is idempotent.
-3. **`/jobhunt:resume-build`** - profile.md (any language) -> canonical JSON Resume (no fabrication; asks on gaps) -> per-language JSON -> Typst PDFs (`templates/resume.typ` + `strings/<lang>.json`, user override in workspace `templates/`). Verify: en/pt PDFs from your real profile, <=2 pages, ATS-friendly single column; review gate.
+3. **`/jobhunt:resume-build`** - profile.md (any language) -> canonical English resume YAML in JSON Resume structure (`resumes/resume-en.yaml`; no fabrication; asks on gaps) -> per-language YAML translations -> render-ready working copies in a temp dir -> `render.py` (Typst; reads contact info itself: env vars > `jobhunt.local.toml` > `jobhunt.toml`; reports page count) -> PDFs (`templates/resume.typ` + `strings/<lang>.yaml`, user override in workspace `templates/`). Verify: en/pt PDFs from your real profile, <=2 pages, ATS-friendly single column; review gate.
 4. **`/jobhunt:jobs-find`** - read active companies; per source: ATS APIs (Lever/Ashby/Greenhouse, fetched directly), Gupy/custom via WebFetch->Firecrawl scrape (`onlyMainContent`, JSON extraction), Himalayas API; filters; dedupe vs stored jobs; `skill-extractor` (Haiku) batches write `required_skills` + `summary`; upsert jobs. Phases: (1) normalize companies - fill missing `website`/`careers_url` (system fields) by web search, before searching; (2) search jobs; for aggregator jobs, follow the posting (apply link, redirects) to the original ATS or company page and use that as the job `url` (aggregator link only as fallback), so it dedupes against the same job found via the company's careers page, and a company created from it gets that board as `careers_url`; (3) profile companies - per company with new jobs and no `remarks` (incl. companies created from aggregator jobs), WebSearch+WebFetch in the `company-researcher` agent (Haiku), write `remarks`; option to refresh existing profiles; a failed profile does not fail the search (reported, retried next run). Verify: jobs from all companies + aggregators; re-run adds no duplicates; aggregator jobs link to the original posting when one exists; status/notes survive re-run; companies with only a name get website/careers URL; companies with new jobs get remarks with sources; unknown facts stated as unknown, never guessed; credits reported.
 5. **Merged into step 4** (company profiles, formerly `sources-profile`).
 6. **`/jobhunt:jobs-skills`** - read jobs excluding not-interested jobs/companies -> `rank.py` -> replace skill ranking. Verify: unit tests on fixtures; test that `rank.py` fields match `stores/STORE.md`; marking a company not interested changes counts on re-run.
-7. **`/jobhunt:jobs-match`** - candidate skills from the canonical resume JSON + stored jobs -> `match.py` -> `match` (only candidate-related value written). Verify: unit tests (100%, 0%, case/whitespace-insensitive names); test that `match.py` fields match `stores/STORE.md`; rebuilding the resume with a new skill raises affected matches.
+7. **`/jobhunt:jobs-match`** - candidate skills from the canonical resume YAML (parsed with `typst.eval`, no YAML dependency) + stored jobs -> `match.py` -> `match` (only candidate-related value written). Verify: unit tests (100%, 0%, case/whitespace-insensitive names); test that `match.py` fields match `stores/STORE.md`; rebuilding the resume with a new skill raises affected matches.
 8. **`/jobhunt:run`** - orchestrator: runs the steps in order with a review gate after each; jobs-find is incremental (skips stored URLs and profiled companies), jobs-skills and jobs-match always recompute. Verify: end-to-end on Markdown store; editing a row (e.g. a company to not interested) is reflected in ranking after re-run.
 9. **Notion store** - add Notion MCP (`claude mcp add --transport http notion https://mcp.notion.com/mcp`, you do OAuth); spike: inspect MCP tool outputs, confirm top-level page creation and access scope; write `STORE.md`. MCP only (no REST fallback). Verify: `init` with `store = "notion"` creates "Job Hunt" + 3 DBs; `run` end-to-end gives the same results as Markdown; Notion edits picked up on re-run.
 10. **Packaging** - `/plugin marketplace add D:\Projetos\jobhunt` + `/plugin install jobhunt@jobhunt` in a fresh folder; exclude `tests/` from the published plugin (method to be determined); README usage/customization docs. Verify: fresh install -> `/jobhunt:init` works with both stores; installed plugin has no `tests/`.

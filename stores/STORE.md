@@ -2,7 +2,7 @@
 
 A store holds the job-related data of a workspace: companies, jobs and the skill ranking. It is the source of truth: skills always read the current records before computing, so user edits made in the store are picked up on the next run. Candidate data (profile, resumes, candidate skills) is never written to a store, except the per-job `match`.
 
-The store is selected by `store` in `<workspace>/jobhunt.toml`:
+The store is selected by `store` in `<root>/jobhunt.toml`:
 
 | Store      | Docs                                    |
 | ---------- | --------------------------------------- |

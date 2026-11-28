@@ -1,0 +1,39 @@
+basics:
+  name: Jane Doe
+  label: Senior software engineer
+  profiles:
+    - network: GitHub
+      url: https://github.com/janedoe-example
+summary:
+  - Software engineer with 8+ years of experience building backend systems with Java and AWS.
+  - "Scaled a payments API to 1k+ requests/sec with #hashtags, *stars*, _underscores_ and $dollars kept as text."
+skills:
+  - Java (8+ years)
+  - AWS
+  - PostgreSQL
+work:
+  - name: Example Corp
+    url: https://example.com
+    location: Remote - Lisbon, Portugal
+    position: Senior software engineer
+    startDate: "2021-03"
+    highlights:
+      - Migrated 20+ services from VMs to Kubernetes using Helm charts. Cut deploy time by ~60%.
+  - name: Sample Ltd
+    location: London, UK
+    position: Software engineer
+    startDate: "2017-01"
+    endDate: "2021-02-15"
+    highlights:
+      - Built an event pipeline with Kafka processing 5M+ events/day.
+education:
+  - title: Bachelor's degree in Computer science
+    issuer: Example University
+    startDate: "2012"
+    endDate: "2016"
+  - title: AWS Certified Developer - Associate
+    issuer: Amazon Web Services
+    endDate: "2023-05-10"
+languages:
+  - language: English
+    fluency: Native

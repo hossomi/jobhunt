@@ -1,0 +1,9 @@
+name: English
+present: Present
+months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+headings:
+  summary: Summary
+  skills: Skills
+  work: Work experience
+  education: Education & Certification
+  languages: Languages

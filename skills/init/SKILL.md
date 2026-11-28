@@ -5,7 +5,7 @@ description: Set up a jobhunt workspace - Python environment, search preferences
 
 # Initialize a jobhunt workspace
 
-The **workspace** is the current directory, unless the user names another folder. Everything this skill writes goes there. Never write into `${CLAUDE_PLUGIN_ROOT}`.
+The **root** is the current directory, unless the user names another folder. It holds the user's files: `jobhunt.toml`, `jobhunt.local.toml`, `profile.md`, `resumes/` and the data folder. The **workspace** is `<root>/.jobhunt`: the plugin's own files (Python environment, resume templates). Everything this skill writes goes in one of them. Never write into `${CLAUDE_PLUGIN_ROOT}`.
 
 Re-running is safe: each step keeps what already exists and only fills in what is missing or what the user asks to change.
 
@@ -23,12 +23,12 @@ Needs Python >= 3.11 and the packages in `${CLAUDE_PLUGIN_ROOT}/requirements.txt
 
 ## 2. Settings (`jobhunt.toml`)
 
-If `<workspace>/jobhunt.toml` exists, read it, show the current values and ask what to change (nothing is fine). Otherwise interview the user. Ask few questions at a time and offer the defaults:
+If `<root>/jobhunt.toml` exists, read it, show the current values and ask what to change (nothing is fine). Otherwise interview the user. Ask few questions at a time and offer the defaults:
 
 | Setting                    | Question                                                                    | Default              |
 | -------------------------- | --------------------------------------------------------------------------- | -------------------- |
 | `store`                    | Where to keep jobs, companies and the skill ranking.                        | `markdown`           |
-| `stores.markdown.data_dir` | (Markdown store only) Folder for the data files, relative to the workspace. | `data`               |
+| `stores.markdown.data_dir` | (Markdown store only) Folder for the data files, relative to the root.      | `data`               |
 | `resume.languages`         | Resume languages (ISO 639-1 codes) to translate.                            | `en`, `pt`           |
 | `search.roles`             | Target roles. One or more job titles.                                       | None, required       |
 | `search.hiring_locations`  | Where can you be hired? One or more countries or regions.                   | None, required       |
@@ -40,7 +40,7 @@ If `<workspace>/jobhunt.toml` exists, read it, show the current values and ask w
 - `markdown` (local files, see `${CLAUDE_PLUGIN_ROOT}/stores/markdown/STORE.md`).
 - `notion` is not available yet. If the user asks for it, say so and use `markdown`.
 
-Write `<workspace>/jobhunt.toml` from `${CLAUDE_PLUGIN_ROOT}/skills/init/templates/jobhunt.toml` with the answers. It also holds the job source endpoints (`[sources.aggregators]`, `[sources.ats]`). A new aggregator from the user is an endpoint URL with the template's placeholders. If the file exists, keep its other keys, comments and endpoints. If it lacks template endpoints, list them and ask whether to add them, because the user may have removed them on purpose.
+Write `<root>/jobhunt.toml` from `${CLAUDE_PLUGIN_ROOT}/skills/init/templates/jobhunt.toml` with the answers. It also holds the job source endpoints (`[sources.aggregators]`, `[sources.ats]`). A new aggregator from the user is an endpoint URL with the template's placeholders. If the file exists, keep its other keys, comments and endpoints. If it lacks template endpoints, list them and ask whether to add them, because the user may have removed them on purpose.
 
 Never write contact info (phone, email, URLs) or other personal data except the answers above.
 
