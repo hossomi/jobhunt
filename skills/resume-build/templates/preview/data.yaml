@@ -1,0 +1,144 @@
+basics:
+  name: Jane Doe
+  label: Senior software engineer
+  phone: +1 (555) 555-0100
+  email: jane.doe@example.com
+  location:
+    city: Springfield
+    region: Illinois
+    countryCode: US
+  profiles:
+    - network: LinkedIn
+      url: https://linkedin.com/in/janedoe-example/
+    - network: GitHub
+      url: https://github.com/janedoe-example
+  summary: >-
+    Senior software engineer with 8+ years of experience building scalable backend platforms with Java, Spring Boot
+    and AWS.
+
+    Scaled a payments platform to 1,000+ transactions/second at peak, cutting failed payments by ~60%.
+
+    Built software for Example Bank and Acme Retail, serving 10M+ customers.
+
+objective: Grow as a software architect.
+
+work:
+  - name: Example Energy
+    url: https://energy.example.com
+    location:
+      address: Remote
+      region: Lisbon
+      countryCode: PT
+    position: Senior software engineer
+    startDate: "2023-03"
+    description: >-
+      Energy management software provider monitoring 1,000+ power plants in 30+ countries.
+    summary: >-
+      Works on the plant monitoring platform, a .NET system of 40+ services on Azure and Kubernetes.
+    highlights:
+      - >-
+        Led the integration of OpenTelemetry into 10+ services, publishing logs, metrics and traces to a central
+        dashboard used by development and support teams.
+      - >-
+        Migrated 50+ CI/CD pipelines to GitHub Actions using shared workflows. Reduced pipeline code by ~70%.
+      - >-
+        Developed device integrations over REST APIs and OPC UA for 20k+ devices, publishing ~500k data signals.
+      - >-
+        Presented technical seminars on observability to ~25 engineers.
+    keywords: [.NET, OpenTelemetry, GitHub Actions, Kubernetes, OPC UA, Azure]
+
+  - name: Example Consulting - Example Bank
+    url: https://bank.example.com
+    location:
+      city: Springfield
+      region: Illinois
+      countryCode: US
+    position: Senior software engineer
+    startDate: "2019-06"
+    endDate: "2023-03"
+    description: >-
+      Retail bank serving 10M+ customers across North America.
+    summary: >-
+      Worked on the payments platform with Java, Spring Boot and AWS, scaling it to 1,000+ transactions/second at peak.
+    highlights:
+      - >-
+        Developed payment retry queueing, reducing failed payments at peak hours by ~60%.
+      - >-
+        Led the migration of ~8 services to AWS (ECS, EC2, CloudFormation) with Terraform and GitHub Actions.
+      - >-
+        Implemented centralized logs, metrics and traces with Prometheus and Grafana, with alerts managed in Terraform.
+      - >-
+        Trained and mentored 5 new engineers, who delivered consistently in under 2 months.
+    keywords: [Java, Spring Boot, AWS, Terraform, GitHub Actions, Prometheus, Grafana]
+
+  - name: Acme Retail
+    url: https://retail.example.com
+    location:
+      city: Springfield
+      region: Illinois
+      countryCode: US
+    position: Software engineer
+    startDate: "2016-01"
+    endDate: "2019-06"
+    description: >-
+      Online retailer with 2M+ monthly orders.
+    summary: >-
+      Developed order processing services in Java.
+    highlights:
+      - >-
+        Moved order export out of the monolith into a consumer service with Apache Kafka, increasing throughput from
+        ~50 to 400 orders/second.
+      - >-
+        Refactored message handling with Apache Camel, cutting integration code by 50%+.
+    keywords: [Java, Apache Kafka, Apache Camel]
+
+education:
+  - institution: Example University
+    area: Computer science
+    studyType: Bachelor's degree
+    startDate: "2011-08"
+    endDate: "2015-12"
+
+certificates:
+  - name: AWS Certified Solutions Architect - Associate
+    issuer: Amazon Web Services
+    date: "2022-04-15"
+    url: https://example.com/certificate/123
+
+publications:
+  - name: An example heuristic for production planning problems
+    publisher: Journal of Examples
+    releaseDate: "2015-10"
+    url: https://doi.org/10.0000/example.2015.1
+
+skills:
+  - name: Backend
+    level: Advanced
+    keywords: [Java, Spring Boot]
+  - name: Backend
+    level: Proficient
+    keywords: [.NET, Python]
+  - name: Backend
+    level: Practical
+    keywords: [Apache Kafka, Apache Camel]
+  - name: DevOps
+    level: Advanced
+    keywords: [GitHub Actions]
+  - name: DevOps
+    level: Proficient
+    keywords: [Terraform, Kubernetes]
+  - name: Cloud
+    level: Advanced
+    keywords: [AWS]
+  - name: Cloud
+    level: Practical
+    keywords: [Azure]
+  - name: Observability
+    level: Proficient
+    keywords: [OpenTelemetry, Prometheus, Grafana]
+
+languages:
+  - language: English
+    fluency: Native
+  - language: Spanish
+    fluency: Professional

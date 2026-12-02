@@ -1,6 +1,9 @@
+code: en
+name: English
 present: Present
 months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
 skill-levels: [Advanced, Proficient, Practical]
+language-levels: [Native, Fluent, Professional, Conversational]
 headings:
   summary: Summary
   skills: Skills
@@ -8,3 +11,4 @@ headings:
   education: Education
   certificates: Certification
   languages: Languages
+  publications: Publications

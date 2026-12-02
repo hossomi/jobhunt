@@ -6,22 +6,13 @@
 - AVOID rewording the profile unnecessarily. Only fix obvious typos and formatting.
 - IGNORE soft skills. Only hard skills matter.
 - IGNORE baseline skills: those expected of any professional of the area (e.g. Git and Agile for any developer, HTML for any web developer, software architecture and E2E testing for any senior developer).
-- MUST NOT translate terms used as-is in the target language's tech industry (e.g. Portuguese uses "deployment pipeline", not "esteira de implantação").
+- MUST NOT translate terms used as-is in the target locale's tech industry (e.g. Portuguese uses "deployment pipeline", not "esteira de implantação").
 - Collect all questions and ask them one by one, interview style, with suggested options.
 
 ## Writing style
 
-- PREFER `~x` over "about x" and `x+` over "over/more than x", unless the notation is already used too often in the same sentence. Same in other languages (e.g. Portuguese `~x` over "cerca de x", `x+` over "mais de x").
-- Portuguese: AVOID definite articles before proper or platform names (e.g. "migrei para AWS", not "migrei para a AWS"), unless the name is the subject of the sentence.
+- PREFER `~x` over "about x" and `x+` over "over/more than x", unless the notation is already used too often in the same sentence. Same for their equivalents in other locales.
 - Keep sentences short and scannable.
-
-## Levels
-
-| Language   | Skill levels (high to low)            | Language levels (high to low)                         |
-| ---------- | ------------------------------------- | ----------------------------------------------------- |
-| English    | `Advanced`, `Proficient`, `Practical` | `Native`, `Fluent`, `Professional`, `Conversational`  |
-| Portuguese | `Avançado`, `Proficiente`, `Prático`  | `Nativo`, `Fluente`, `Profissional`, `Conversacional` |
-| Other      | ASK the user                          | ASK the user                                          |
 
 ## The XYZ method
 
@@ -49,9 +40,9 @@ If an item gets long, split it into 2 short sentences (e.g. what + how, then the
 
 > Migrated 100+ CI/CD pipelines from Azure DevOps to GitHub Actions using shared workflows and Python scripts. Reduced pipelines by almost half and pipeline code by ~75%.
 
-## Resume YAML
+## YAML resume
 
-Resume YAML files use the [JSON Resume](https://jsonresume.org/schema) structure and field names (never translated). They are not sent to anyone: they hold all profile information in a resume-friendly form and are the source of the PDFs.
+YAML resume files use the [JSON Resume](https://jsonresume.org/schema) structure and field names (never translated). They are not sent to anyone: they hold all profile information in a resume-friendly form and are the source of the PDFs.
 
 - MUST NOT contain contact info (phone, email, personal website).
 - Lists sorted newest first when they have dates, otherwise by relevance for a general-purpose resume.
@@ -75,50 +66,26 @@ Resume YAML files use the [JSON Resume](https://jsonresume.org/schema) structure
   - Keywords are concrete hard skills as they appear in job postings: a named technology, tool, protocol, platform or certification (e.g. `Apache Kafka`, `Terraform`, `OPC UA`). NOT activities or practices (`Monolith to microservices migration`), umbrella concepts (`Distributed systems`) or business domains (`Renewable energy`).
   - Test each one: "Would a recruiter type this exact term into a search box?" If unsure, ASK.
   - Categorized by subarea (Backend, Frontend, Data, DevOps, Cloud, Observability...), NOT by technology type (Languages, Frameworks...).
-  - `level` derived from experience: low for skills used punctually or only migrated away from; high for skills used consistently for years, in notable accomplishments or across experiences. A subarea MAY be split across levels.
+  - `level`: one of `skill-levels` in the locale file (high to low), derived from experience: low for skills used punctually or only migrated away from; high for skills used consistently for years, in notable accomplishments or across experiences. A subarea MAY be split across levels.
+- `languages[].fluency`: one of `language-levels` in the locale file (high to low).
 
 ## PDF resumes
 
-PDFs are sent to recruiters and application forms. They hold the most relevant points of the resume YAML, not all of it.
+PDFs are sent to recruiters and application forms. They hold the most relevant points of the YAML resume, not all of it.
 
 - At most 2 pages. Otherwise drop the oldest work experiences and WARN the user.
 - An experience is never split across pages (the template keeps each one together).
 - Max 5 highlights per experience, sorted by relevance. MUST NOT drop highlights while they fit, unless they ONLY reference low-level or baseline skills. MUST keep leadership and mentoring highlights (leading, planning, training, presenting). When forced to drop, drop the least relevant non-leadership ones first.
-- All languages have the same content: same skills, highlights and order. Only the language changes.
+- All locales have the same content: same skills, highlights and order. Only the locale changes.
 - Single column text only. NO emojis, icons, graphics or gauges (ATS-friendly).
 - General-purpose: PREFER the information most relevant to the candidate's current role, target roles (`search.roles`) and professional goal.
 
 ### Working copy
 
-A render-ready YAML holding exactly the PDF content. The template renders it as-is, so every content decision is made here. Text is localized and preformatted:
+A render-ready YAML in one locale: a copy of the [YAML resume](#yaml-resume), same structure, with the PDF content selection applied. Every content selection is made here; the template only decides how to render it.
 
-```yaml
-basics:
-  name: Jane Doe
-  label: Senior software engineer
-  profiles:
-    - network: GitHub
-      url: https://github.com/janedoe
-summary:                     # the summary sentences to render
-  - Software engineer with 8+ years of experience...
-skills:                      # final list in rendering order; years for long track records
-  - Java (8+ years)
-  - AWS
-work:                        # experiences to render, newest first
-  - name: Example Corp       # outsourcing: "Employer - Client"
-    url: https://example.com # optional
-    location: Remote - Lisbon, Portugal   # translated; "Remote - " prefix for remote
-    position: Senior software engineer
-    startDate: "2021-03"
-    endDate: "2023-02"       # omit when current
-    highlights:              # only the ones to render, in order
-      - Migrated 20+ services...
-education:                   # degrees, certifications and awards, newest first
-  - title: Bachelor's degree in Computer science
-    issuer: Example University
-    startDate: "2012"
-    endDate: "2016"
-languages:
-  - language: English
-    fluency: Native
-```
+- MUST be generated from the original YAML resume, with only the changes listed below:
+  - Drop the low-level skills, keeping only the two top levels from the locale `skill-levels` list. CONFIRM with the user.
+  - Append the years of a long track record (5+ years) to a skill keyword (e.g. `Java (8+ years)`). Count from the start of the first experience to the end of the last experience (today if current) whose `keywords` include it.
+  - Drop least relevant highlights to keep the highlight and page limits as stated in [PDF resume rules](#pdf-resumes). PREFER dropping from oldest work experiences first. MAY drop entire work experiences if the page count exceeds the allowed limit even when all highlights are within limits.
+- Never add content that is not in the YAML resume.

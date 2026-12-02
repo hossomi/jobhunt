@@ -1,0 +1,7 @@
+# Local settings, not to be shared. Takes precedence over jobhunt.toml.
+
+# Resume overrides: properties like resume.<path> will override the properties <path> from input files.
+[resume.basics]
+phone = "+1 (555) 555-0100"
+email = "me@example.com"
+url = "https://example.com"

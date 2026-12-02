@@ -1,13 +1,20 @@
-// General resume template. Inputs:
-//  sys.inputs:
+// General resume template. Inputs (sys.inputs), each as YAML text or as <name>-path, a YAML file path
+// (relative to this file, or to the project root if it starts with "/"):
 //    data: resume data
 //    config: template configuration
 //    locale: strings for current locale
 // ==================================================
 
-#let data = yaml(bytes(sys.inputs.at("data", default: read("data.yaml"))))
-#let locale = yaml(bytes(sys.inputs.at("locale", default: read("locale.yaml"))))
-#let config = yaml(bytes(sys.inputs.at("config", default: read("config.yaml"))))
+#let input(name) = if name in sys.inputs {
+  bytes(sys.inputs.at(name))
+} else if name + "-path" in sys.inputs {
+  read(sys.inputs.at(name + "-path"), encoding: none)
+} else {
+  panic("Missing input: " + name + " or " + name + "-path")
+}
+#let data = yaml(input("data"))
+#let locale = yaml(input("locale"))
+#let config = yaml(input("config"))
 
 #let format-date(date-str) = {
   if date-str == none or date-str == "" { return locale.present }
@@ -50,7 +57,7 @@
 
 #set document(title: data.basics.name, author: data.basics.name)
 #set page(paper: "a4", margin: (x: 16mm, y: 15mm))
-#set text(font: "Arial", size: 10pt, lang: locale.name)
+#set text(font: "Arial", size: 10pt, lang: locale.code)
 #set par(leading: 0.45em, spacing: 0.7em)
 #set list(indent: 0.4em, spacing: 0.5em)
 
@@ -137,14 +144,13 @@
 #if jobs.len() > 0 [
   == #locale.headings.work
   #for j in jobs {
-    block(breakable: false)[
+    block(breakable: false, below: 1.4em)[
       === #(j.name) #h(1fr) #format-location(j.at("location", default: none)) \
-      _#j.position #h(1fr) #format-period(j.startDate, j.endDate)_
-      #v(0em)
+      _#j.position #h(1fr) #format-period(j.startDate, j.at("endDate", default: none))_
 
       #{
         j.at("highlights", default: ()).map(h => [- #h]).join()
-      } #label("section")
+      }
     ]
   }
 ]
@@ -155,7 +161,7 @@
   == #locale.headings.education
   #for e in education {
     let specification = ("studyType", "area").filter(it => it in e).map(it => e.at(it)).join(", ")
-    [- *#e.institution* #if specification != none { "- " + specification } _(#format-period(e.startDate, e.endDate))_]
+    [- *#e.institution* #if specification != none { "- " + specification } _(#format-period(e.startDate, e.at("endDate", default: none)))_]
   }
 ]
 
@@ -170,7 +176,7 @@
 
 // Publications
 #let publications = data.at("publications", default: ())
-#if publications.len() > 0 [
+#if config.at("include_publications", default: false) and publications.len() > 0 [
   == #locale.headings.publications
   #for p in publications [
     - #p.name. _#(p.publisher) #if "releaseDate" in p [ (#p.releaseDate.split("-").at(0)) ]_

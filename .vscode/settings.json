@@ -1,0 +1,7 @@
+{
+  "tinymist.typstExtraArgs": [
+    "--input=data-path=/.workspace/.jobhunt/templates/preview/data.yaml",
+    "--input=config-path=/.workspace/.jobhunt/templates/preview/config.yaml",
+    "--input=locale-path=/.workspace/.jobhunt/templates/preview/locale.yaml"
+  ]
+}

@@ -21,7 +21,7 @@ Needs Python >= 3.11 and the packages in `${CLAUDE_PLUGIN_ROOT}/requirements.txt
 
 **claude.ai sandbox:** no venv. Run `pip install -r requirements.txt` with the system Python.
 
-## 2. Settings (`jobhunt.toml`)
+## 2. Settings (`jobhunt.toml`, `jobhunt.local.toml`)
 
 If `<root>/jobhunt.toml` exists, read it, show the current values and ask what to change (nothing is fine). Otherwise interview the user. Ask few questions at a time and offer the defaults:
 
@@ -29,7 +29,7 @@ If `<root>/jobhunt.toml` exists, read it, show the current values and ask what t
 | -------------------------- | --------------------------------------------------------------------------- | -------------------- |
 | `store`                    | Where to keep jobs, companies and the skill ranking.                        | `markdown`           |
 | `stores.markdown.data_dir` | (Markdown store only) Folder for the data files, relative to the root.      | `data`               |
-| `resume.languages`         | Resume languages (ISO 639-1 codes) to translate.                            | `en`, `pt`           |
+| `resume.locales`           | Resume locales (ISO 639-1 codes) to build PDFs in.                          | `en`, `pt`           |
 | `search.roles`             | Target roles. One or more job titles.                                       | None, required       |
 | `search.hiring_locations`  | Where can you be hired? One or more countries or regions.                   | None, required       |
 | `search.max_post_age`      | Ignore jobs posted more than how many months ago?                           | `6`                  |
@@ -41,6 +41,8 @@ If `<root>/jobhunt.toml` exists, read it, show the current values and ask what t
 - `notion` is not available yet. If the user asks for it, say so and use `markdown`.
 
 Write `<root>/jobhunt.toml` from `${CLAUDE_PLUGIN_ROOT}/skills/init/templates/jobhunt.toml` with the answers. It also holds the job source endpoints (`[sources.aggregators]`, `[sources.ats]`). A new aggregator from the user is an endpoint URL with the template's placeholders. If the file exists, keep its other keys, comments and endpoints. If it lacks template endpoints, list them and ask whether to add them, because the user may have removed them on purpose.
+
+If `<root>/jobhunt.local.toml` is missing, copy it from `${CLAUDE_PLUGIN_ROOT}/skills/init/templates/jobhunt.local.toml`. Never read or overwrite an existing one. Tell the user it holds personal settings that override `jobhunt.toml` (e.g. contact info for the resumes), and that they should fill it in themselves and not share it.
 
 Never write contact info (phone, email, URLs) or other personal data except the answers above.
 
@@ -64,4 +66,4 @@ Companies are the job sources: their careers pages are searched for jobs.
 
 ## 5. Summary
 
-Report briefly: venv status, settings file, store and data location, companies added and total. Suggest next: `/jobhunt:resume-build` (needs a free-form profile file) or `/jobhunt:jobs-find`.
+Report briefly: venv status, settings files, store and data location, companies added and total. Suggest next: `/jobhunt:resume-build` (needs a free-form profile file) or `/jobhunt:jobs-find`.

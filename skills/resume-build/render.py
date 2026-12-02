@@ -15,22 +15,17 @@ def render(template_path, template_config_dict, data_dict, locale_dict, output_p
         "locale": json.dumps(locale_dict),
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    compiler = typst.Compiler(str(template_path), sys_inputs=inputs)
 
     try:
-        typst.compile(str(template_path), output=str(output_path), sys_inputs=inputs)
+        output_path.write_bytes(compiler.compile())
     except typst.TypstError as e:
         print(e.diagnostic)
         raise
-    
-    pages = json.loads(
-        typst.query(
-            str(template_path),
-            "<page-count>",
-            field="value",
-            one=True,
-            sys_inputs=inputs,
-        )
-    )
+
+    # Reuses the cached compilation: PNG export returns one image or a list of them per page.
+    images = compiler.compile(format="png", ppi=1)
+    pages = len(images) if isinstance(images, list) else 1
 
     return {
         "pdf": str(output_path),
@@ -130,12 +125,12 @@ def parse_args(argv):
     parser.add_argument(
         "--locale",
         default="en",
-        help="ISO 639-1 language code. Default: en.",
+        help="Locale code: the locale strings file <workspace>/locales/<locale>.yaml. Default: en.",
     )
     parser.add_argument(
         "--workspace",
         default=".jobhunt",
-        help="Base directory. Default: current directory.",
+        help="Workspace directory with templates/ and locales/. Default: .jobhunt.",
     )
 
     return parser.parse_args(argv)
@@ -147,6 +142,10 @@ def check_files(paths):
 
 
 def main():
+    # Windows consoles default to a legacy code page that cannot print all characters.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
     argv = sys.argv[1:]
     if "--check" in argv:
         print("Checking resume files...")
@@ -175,7 +174,6 @@ def main():
     )
 
     locale = parse_yaml(Path(workspace / "locales" / f"{args.locale}.yaml"))
-    locale["name"] = args.locale
 
     report = render(template_path, template_config, data, locale, Path(args.output))
 

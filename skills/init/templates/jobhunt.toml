@@ -7,11 +7,9 @@ data_dir = "data"
 locales = ["en", "pt"]
 
 # Resume overrides: properties like resume.<path> will override the properties <path> from input files.
-# Useful to set sensitive data such as contact info.
-[resume.basics]
-phone = "+55 (99) 99999-9999"
-email = "me@company.com"
-url = "https://me.com"
+# NOTE: put sensitive info in jobhunt.local.toml instead.
+# [resume.basics]
+# label = "Senior software engineer"
 
 # Template properties: provided to the template under sys.inputs.config.
 [template]

@@ -1,6 +1,9 @@
+code: pt
+name: Português
 present: Atual
 months: [jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
 skill-levels: [Avançado, Proficiente, Prático]
+language-levels: [Nativo, Fluente, Profissional, Conversacional]
 headings:
   summary: Resumo
   skills: Habilidades
@@ -8,3 +11,4 @@ headings:
   education: Formação
   certificates: Certificações
   languages: Idiomas
+  publications: Publicações
