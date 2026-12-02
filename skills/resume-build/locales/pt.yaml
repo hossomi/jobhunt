@@ -1,9 +1,10 @@
-name: Português
 present: Atual
 months: [jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
+skill-levels: [Avançado, Proficiente, Prático]
 headings:
   summary: Resumo
   skills: Habilidades
   work: Experiência profissional
-  education: Formação e certificações
+  education: Formação
+  certificates: Certificações
   languages: Idiomas

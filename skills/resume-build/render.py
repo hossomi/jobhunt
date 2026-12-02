@@ -3,48 +3,25 @@ import json
 import os
 import sys
 import tomllib
-from collections import defaultdict
 from pathlib import Path
 
-CONTACT_KEYS = {
-    "phone": "CONTACT_PHONE",
-    "email": "CONTACT_EMAIL",
-    "url": "CONTACT_URL",
-}
-REQUIRED_CONTACT = ("phone", "email")
-CONFIG_FILES = ("jobhunt.local.toml", "jobhunt.toml")
-HERE = Path(__file__).resolve().parent
 
-
-def read_config_contact(path):
-    if not path.is_file():
-        return {}
-    with open(path, "rb") as f:
-        contact = tomllib.load(f).get("contact", {})
-    return contact if isinstance(contact, dict) else {}
-
-
-def load_contact(workspace, environ=os.environ):
-    sources = [{name: environ.get(key) for name, key in CONTACT_KEYS.items()}]
-    sources += [read_config_contact(Path(workspace) / name) for name in CONFIG_FILES]
-    contact = {}
-    for name in CONTACT_KEYS:
-        value = next((str(s[name]) for s in sources if s.get(name)), "")
-        if value:
-            contact[name] = value
-    return contact
-
-
-def render(template_path, data_dict, locale_dict, output_path):
+def render(template_path, template_config_dict, data_dict, locale_dict, output_path):
     import typst
 
     inputs = {
         "data": json.dumps(data_dict),
+        "config": json.dumps(template_config_dict),
         "locale": json.dumps(locale_dict),
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    typst.compile(str(template_path), output=str(output_path), sys_inputs=inputs)
+    try:
+        typst.compile(str(template_path), output=str(output_path), sys_inputs=inputs)
+    except typst.TypstError as e:
+        print(e.diagnostic)
+        raise
+    
     pages = json.loads(
         typst.query(
             str(template_path),
@@ -187,13 +164,20 @@ def main():
             parse_yaml(Path(args.data)),
         ]
     )
-    print(data)
+
+    template_path = Path(workspace / "templates" / args.template)
+    template_config = merge_dicts(
+        [
+            parse_env("TEMPLATE"),
+            parse_toml(Path("jobhunt.local.toml")).get("template"),
+            parse_toml(Path("jobhunt.toml")).get("template"),
+        ]
+    )
 
     locale = parse_yaml(Path(workspace / "locales" / f"{args.locale}.yaml"))
     locale["name"] = args.locale
 
-    template_path = Path(workspace / "templates" / args.template)
-    report = render(template_path, data, locale, Path(args.output))
+    report = render(template_path, template_config, data, locale, Path(args.output))
 
     print(json.dumps(report, ensure_ascii=False))
     return 0

@@ -1,0 +1,238 @@
+basics:
+  name: Marcelo Yukio Bressan Hossomi
+  label: Senior software developer
+  phone: +55 (99) 99999-9999
+  email: me@company.com
+  location:
+    city: Curitiba
+    region: Paraná
+    countryCode: BR
+  profiles:
+    - network: LinkedIn
+      url: https://linkedin.com/in/marcelohossomi/
+    - network: GitHub
+      url: https://github.com/hossomi
+  summary: >-
+    Senior software developer with 10+ years of experience delivering distributed, scalable and resilient
+    backend platforms with Java, Spring Boot, .NET and AWS.
+
+    Scaled Bandwidth's programmable voice platform to 200 calls/second at peak, developing media streaming
+    and call queueing, which nearly zeroed calls failing due to rate limits.
+    
+    Built software for Bandwidth, British Telecom and Naehas, whose clients include Wells Fargo and Bank of America.
+
+objective: Grow as a software architect.
+
+work:
+  - name: BaxEnergy
+    url: https://www.baxenergy.com
+    location:
+      address: Remote
+      region: Sicily
+      countryCode: IT
+    position: Senior software developer
+    startDate: "2025-04"
+    endDate: "2026-10"
+    description: >-
+      Renewable energy management software provider, part of Yokogawa since 2024. Its Energy Studio Pro platform
+      monitors and controls 2,000+ renewable power plants totaling 140 GW in 50+ countries.
+    summary: >-
+      Worked on Energy Studio Pro, a single-tenant .NET platform of 50+ services on customer infrastructure or Azure,
+      Windows VMs and Kubernetes. Worked across teams on frontend (AngularJS), backend (.NET), device integration
+      and pipeline automation (Octopus Deploy, GitHub Actions).
+    highlights:
+      - >-
+        Led the integration of OpenTelemetry into 10+ legacy Windows services, publishing logs, metrics and traces
+        to SigNoz across all test and customer environments. Replaced reading log files over remote connections
+        with browser-based search, filtering and dashboards for development and support teams.
+      - >-
+        Migrated 100+ CI/CD pipelines from Azure DevOps to GitHub Actions using shared, parameterized workflows and
+        Python scripts deploying to Windows VMs and Kubernetes. Reduced pipelines by almost half and pipeline code by ~75%.
+      - >-
+        Developed integrations with 5+ solar, wind and hydroelectric device manufacturers over SFTP, REST APIs,
+        databases and OPC UA. Integrated devices across all customers totaled 50k+, publishing ~1M data signals.
+      - >-
+        Developed an advanced scheduled task search, including its AngularJS UI, for EnergieTEAM, a French renewable
+        energy company operating 500+ devices across 100+ plants, and demonstrated it to the customer.
+      - >-
+        Presented technical seminars on observability and monitoring to ~30 people at the annual in-person meetings
+        in Italy.
+    keywords: [.NET, OpenTelemetry, SigNoz, GitHub Actions, Kubernetes, Python, Azure DevOps, OPC UA, AngularJS, Octopus Deploy, Azure]
+
+  - name: Encora - Naehas
+    url: https://www.naehas.com
+    location:
+      city: Campinas
+      region: São Paulo
+      countryCode: BR
+    position: Senior software developer
+    startDate: "2024-05"
+    endDate: "2025-04"
+    description: >-
+      Fintech software provider serving major financial institutions, including Wells Fargo, Bank of America and
+      Pathward. Its platform automates product and pricing management, personalized offers and regulatory compliance.
+    summary: >-
+      Developed new features, improved performance and modernized the architecture of the Naehas platform, a large
+      Java, Spring Boot and Hibernate monolith. Led the planning of its transition to microservices.
+    highlights:
+      - >-
+        Optimized a client Python script in the material publishing process for 10k+ personalized files, reducing
+        publishing time from multiple days to under 4h.
+      - >-
+        Led the planning of the monolith to microservices transition, documenting the platform domains (content
+        management, gathering, publishing and delivery) and presenting a one-year roadmap to stakeholders.
+      - >-
+        Developed an investigation strategy by documenting log patterns and code paths, solving in days bugs that took
+        other developers weeks. Became customer support's go-to developer for high priority bugs.
+    keywords: [Java, Spring Boot, Hibernate, Python]
+
+  - name: Encora - Bandwidth
+    url: https://www.bandwidth.com
+    location:
+      city: Campinas
+      region: São Paulo
+      countryCode: BR
+    position: Senior software developer
+    startDate: "2019-04"
+    endDate: "2024-05"
+    description: >-
+      Communications platform as a service (CPaaS) provider offering voice, messaging and 911 APIs over its own
+      cloud-native network in 65+ countries.
+    summary: >-
+      Worked on v2 of the programmable voice platform with Java, Spring Boot, REST and SIP APIs, scaling it to
+      200 calls/second at peak. Also contributed with observability, SIP code refactoring, stakeholder demos and mentoring.
+    highlights:
+      - >-
+        Led the migration of ~10 voice platform services from OpenShift and Jenkins to AWS (ECS, EC2, Route 53,
+        CloudFormation, CDK) with Terraform, GitHub Actions, Python and Bash.
+      - >-
+        Developed a unified E2E testing framework in Java, growing E2E tests 10x from tens to hundreds without
+        significantly increasing build time. Built a 24/7 monitoring service and React dashboard on it, running
+        critical call scenarios every 30 seconds and catching issues before customer reports.
+      - >-
+        Developed media streaming, forking call media to customer endpoints over WebSockets for real-time
+        transcription, recording and AI services, peaking at 50 streams/second and 1,000+ active streams.
+      - >-
+        Developed call queueing, holding up to 5 minutes of call backlog drained at each customer's rate limit.
+        Reduced calls failing due to limits from 10-20% at peak hours to nearly zero.
+      - >-
+        Implemented centralized logs, metrics and traces with Prometheus, Grafana and later Datadog, replacing metrics
+        scraped from logs, with Datadog alerts and dashboards managed in Terraform.
+      - >-
+        Refactored the SIP handling code into an API and DSL in 2 weeks, implementing the SIP part of media streaming
+        in 2 days after a month of failed attempts on the old code.
+      - >-
+        Traveled to India to train 8 new contractors for a week and mentored them afterwards. They delivered
+        consistently in under 2 months.
+      - >-
+        Presented interactive demos of new features such as media streaming and call queueing to ~10 key stakeholders
+        and product team members.
+    keywords: [Java, Spring Boot, SIP, AWS, Terraform, GitHub Actions, Datadog, Prometheus, WebSockets, React, AWS CDK, Docker, OpenShift, Jenkins, Grafana, Python, Bash, TypeScript]
+
+  - name: Encora - British Telecom
+    url: https://www.bt.com
+    location:
+      city: Campinas
+      region: São Paulo
+      countryCode: BR
+    position: Software developer
+    startDate: "2015-12"
+    endDate: "2019-04"
+    description: >-
+      UK's largest provider of fixed-line, broadband and mobile services, serving 30M+ consumers in ~180 countries.
+    summary: >-
+      Developed unifying Java platforms integrating multiple third-party telecom services such as BroadWorks.
+    highlights:
+      - >-
+        Refactored a service reading JSON messages from ActiveMQ queues with Apache Camel, using Java reflection and
+        annotations to cut code by 50%+ and some integrations down to 5-10 lines. Later replaced it with Spring Boot.
+      - >-
+        Moved a bottleneck TCP session integration out of the monolith into a consumer service with Apache Kafka,
+        batching exchanges to increase throughput from ~20 to 150 requests/second per session.
+      - >-
+        Led the reimplementation of a legacy service without source code, reverse engineering and documenting
+        50+ features (200+ endpoints and operations).
+    keywords: [Java, Spring Boot, Apache Kafka, Apache Camel, ActiveMQ]
+
+education:
+  - institution: Shibaura Institute of Technology
+    startDate: "2014-04"
+    endDate: "2015-04"
+  - institution: University of São Paulo
+    area: Computer engineering
+    studyType: Bachelor's degree
+    startDate: "2010-01"
+    endDate: "2016-01"
+
+certificates:
+  - name: AWS Certified Solutions Architect - Associate
+    issuer: Amazon Web Services
+    date: "2024-05-10"
+    url: https://cp.certmetrics.com/amazon/en/public/verify/credential/8204658cd4fc4efbabeebda8dd73d049
+
+publications:
+  - name: Mathematical programming-based approaches for multi-facility glass container production planning
+    publisher: Computers & Operations Research
+    releaseDate: "2016-10"
+    url: https://doi.org/10.1016/j.cor.2016.02.019
+  - name: A relax-and-fix with fix-and-optimize heuristic applied to multi-level lot-sizing problems
+    publisher: Journal of Heuristics
+    releaseDate: "2015"
+    url: https://doi.org/10.1007/s10732-015-9295-0
+  - name: Solucionando o Problema Capacitado de Dimensionamento de Lotes Multi-Nível combinando Heurísticas de Construção e Melhoria
+    publisher: Simpósio Brasileiro de Pesquisa Operacional (SBPO)
+    releaseDate: "2013-09"
+    url: https://www.academia.edu/48382751/Solucionando_o_Problema_Capacitado_de_Dimensionamento_de_Lotes_Multi_N%C3%ADvel_combinando_Heur%C3%ADsticas_de_Constru%C3%A7%C3%A3o_e_Melhoria
+  - name: Genetic algorithm, MIP and improvement heuristic applied to the MLCLP with backlogging
+    publisher: 2013 IEEE Congress on Evolutionary Computation
+    releaseDate: "2013-06"
+    url: https://doi.org/10.1109/CEC.2013.6557738
+
+skills:
+  - name: Backend
+    level: Advanced
+    keywords: [Java, Spring Boot, SIP]
+  - name: Backend
+    level: Proficient
+    keywords: [.NET, Python, WebSockets]
+  - name: Backend
+    level: Practical
+    keywords: [Hibernate, Apache Kafka, Apache Camel, ActiveMQ, Bash]
+  - name: DevOps
+    level: Advanced
+    keywords: [GitHub Actions]
+  - name: DevOps
+    level: Proficient
+    keywords: [Terraform, Kubernetes, Docker]
+  - name: DevOps
+    level: Practical
+    keywords: [Azure DevOps, Octopus Deploy, Jenkins, OpenShift]
+  - name: Cloud
+    level: Advanced
+    keywords: [AWS]
+  - name: Cloud
+    level: Proficient
+    keywords: [AWS ECS, AWS EC2, AWS CloudFormation, AWS CDK, AWS Route 53]
+  - name: Cloud
+    level: Practical
+    keywords: [Azure]
+  - name: Observability
+    level: Proficient
+    keywords: [OpenTelemetry, Datadog, Prometheus, SigNoz]
+  - name: Observability
+    level: Practical
+    keywords: [Grafana]
+  - name: Frontend
+    level: Practical
+    keywords: [React, AngularJS, TypeScript]
+  - name: Industrial integration
+    level: Practical
+    keywords: [OPC UA]
+
+languages:
+  - language: Brazilian Portuguese
+    fluency: Native
+  - language: English
+    fluency: Fluent
+  - language: Japanese
+    fluency: Conversational

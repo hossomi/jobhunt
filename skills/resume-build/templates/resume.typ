@@ -1,83 +1,185 @@
-// Resume template. Inputs (sys.inputs): data (working copy YAML), strings (language strings YAML),
-// lang (ISO 639-1), phone, email, url (contact info, optional).
-#let data = yaml(bytes(sys.inputs.data))
-#let s = yaml(bytes(sys.inputs.locale))
-#let input(key) = sys.inputs.at(key, default: "")
+// General resume template. Inputs:
+//  sys.inputs:
+//    data: resume data
+//    config: template configuration
+//    locale: strings for current locale
+// ==================================================
 
-#let fmt-date(d) = {
-  if d == none or d == "" { return s.present }
-  let p = str(d).split("-")
-  if p.len() == 1 { return p.at(0) }
-  let month = s.months.at(int(p.at(1)) - 1)
-  if p.len() == 2 { month + " " + p.at(0) } else { str(int(p.at(2))) + " " + month + " " + p.at(0) }
+#let data = yaml(bytes(sys.inputs.at("data", default: read("data.yaml"))))
+#let locale = yaml(bytes(sys.inputs.at("locale", default: read("locale.yaml"))))
+#let config = yaml(bytes(sys.inputs.at("config", default: read("config.yaml"))))
+
+#let format-date(date-str) = {
+  if date-str == none or date-str == "" { return locale.present }
+
+  let date-tokens = str(date-str).split("-")
+  let year = int(date-tokens.at(0, default: 0))
+  let month = int(date-tokens.at(1, default: 0))
+  let day = int(date-tokens.at(2, default: 0))
+  let month-short = if month > 0 { locale.months.at(month - 1) } else { none }
+
+  // Year only
+  if month == 0 { return str(year) }
+  // Year-month
+  if day == 0 { return month-short + " " + str(year) }
+  // Year-month-day
+  return str(day) + " " + month-short + " " + str(year)
 }
-#let period(item) = {
-  let start = item.at("startDate", default: none)
-  let end = item.at("endDate", default: none)
-  if start == none { fmt-date(end) } else { fmt-date(start) + " - " + fmt-date(end) }
+
+#let format-period(start, end) = {
+  if start == none { format-date(end) } else { format-date(start) + " - " + format-date(end) }
 }
-#let bare-url(u) = u.replace(regex("^https?://(www\.)?"), "").trim("/", at: end)
+
+#let format-location(loc) = {
+  if loc == none { return "" }
+  if type(loc) == str { return loc }
+  let place = ("city", "region", "countryCode").map(k => loc.at(k, default: "")).filter(x => x != "")
+  let parts = (loc.at("address", default: ""), place.join(", ")).filter(x => x != "" and x != none)
+  if parts.len() == 0 { "" } else { parts.join(" - ") }
+}
+
+#let format-url(url) = {
+  ("https://", "http://", "www.")
+    .fold(url, (current-url, prefix) => current-url.trim(prefix, at: start, repeat: false))
+    .trim("/", at: end)
+}
+
+// ==================================================
+// Document setup
+// ==================================================
 
 #set document(title: data.basics.name, author: data.basics.name)
 #set page(paper: "a4", margin: (x: 16mm, y: 15mm))
-#set text(font: ("Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"), size: 10pt, lang: s.name)
+#set text(font: "Arial", size: 10pt, lang: locale.name)
 #set par(leading: 0.45em, spacing: 0.7em)
 #set list(indent: 0.4em, spacing: 0.5em)
-#show heading.where(level: 2): it => {
-  v(0.6em)
-  text(size: 11.5pt, weight: "bold", upper(it.body))
+
+// ==================================================
+// Style
+// ==================================================
+
+#show heading.where(level: 1): it => block(below: 0.7em, {
+  text(size: 20pt, weight: "bold", it.body)
+})
+
+#show heading.where(level: 2): it => block(above: 1.4em, below: 0.7em, {
+  text(size: 12pt, weight: "bold", upper(it.body))
   v(-0.5em)
   line(length: 100%, stroke: 0.5pt)
-}
+})
 
+#show label("subtitle"): it => block(above: 1.4em, below: 0.7em, {
+  text(size: 12pt, it)
+})
+
+#show label("section"): it => block(above: 1.4em, below: 0.7em, {
+  text(size: 10pt, it)
+})
+
+// ==================================================
+// Document
+// ==================================================
+
+// Header
 #align(center)[
-  #text(size: 20pt, weight: "bold", data.basics.name) \
-  #text(size: 12pt, data.basics.at("label", default: "")) \
+  = #data.basics.name
+  #text(data.basics.at("label", default: "")) #label("subtitle")
   #{
-    let profiles = data.basics.at("profiles", default: ())
-    let items = (input("phone"), input("email"), input("url")).filter(x => x != "")
-    items += profiles.map(p => link(p.url, bare-url(p.url)))
-    items.join(" | ")
+    let profiles = data.basics.at("profiles", default: ()).map(profile => format-url(profile.url))
+    let contacts = ("phone", "email", "url").filter(it => it in data.basics).map(it => data.basics.at(it))
+
+    (contacts + profiles).join(" | ")
+  } #label("section")
+]
+
+// Summary
+#let summary = data.basics.at("summary", default: none)
+#if summary != none [
+  == #locale.headings.summary
+  #summary.split("\n").map(it => [- #it]).join()
+] #label("section")
+
+// Map skill levels to their numeric ranking (highest level first).
+#let skill-levels = (
+  locale
+    .at("skill-levels")
+    .enumerate()
+    .fold((:), (levels, (i, l)) => {
+      levels.insert(l, i)
+      return levels
+    })
+)
+
+// Flatten skills to their keywords ordered by skill level (highest first).
+#let skills = (
+  data
+    .at("skills", default: ())
+    .fold((:), (skills, s) => {
+      if not (s.name in skills) {
+        skills.insert(s.name, skill-levels.values().map(_ => ()))
+      }
+      let level = skill-levels.at(s.level)
+      skills.at(s.name).at(level) += s.keywords
+      return skills
+    })
+)
+
+// Skills
+#if skills.len() > 0 [
+  == #locale.headings.skills
+  #for (name, keywords) in skills.pairs() {
+    [*#name:* #keywords.flatten().join(", ") \ ]
   }
 ]
 
-#let summary = data.at("summary", default: ())
-#if summary.len() > 0 [
-  == #s.headings.summary
-  #for sentence in summary [- #sentence]
-]
+// Work experience
+#let jobs = data.at("work", default: ())
+#if jobs.len() > 0 [
+  == #locale.headings.work
+  #for j in jobs {
+    block(breakable: false)[
+      === #(j.name) #h(1fr) #format-location(j.at("location", default: none)) \
+      _#j.position #h(1fr) #format-period(j.startDate, j.endDate)_
+      #v(0em)
 
-#let skills = data.at("skills", default: ())
-#if skills.len() > 0 [
-  == #s.headings.skills
-  #skills.join(", ")
-]
-
-#let work = data.at("work", default: ())
-#if work.len() > 0 [
-  == #s.headings.work
-  #for job in work {
-    block(breakable: false, above: 0.9em)[
-      #let name = if "url" in job { link(job.url, job.name) } else { job.name }
-      *#name* #h(1fr) #job.at("location", default: "") \
-      #emph(job.position) #h(1fr) #emph(period(job))
-      #for h in job.at("highlights", default: ()) [- #h]
+      #{
+        j.at("highlights", default: ()).map(h => [- #h]).join()
+      } #label("section")
     ]
   }
 ]
 
+// Education
 #let education = data.at("education", default: ())
 #if education.len() > 0 [
-  == #s.headings.education
-  #for e in education [
-    - *#e.institution* #if "startDate" in e or "endDate" in e [(#emph(period(e)))]
+  == #locale.headings.education
+  #for e in education {
+    let specification = ("studyType", "area").filter(it => it in e).map(it => e.at(it)).join(", ")
+    [- *#e.institution* #if specification != none { "- " + specification } _(#format-period(e.startDate, e.endDate))_]
+  }
+]
+
+// Certificates
+#let certificates = data.at("certificates", default: ())
+#if certificates.len() > 0 [
+  == #locale.headings.certificates
+  #for c in certificates [
+    - *#c.name* - #c.issuer #if "date" in c [ _(#format-date(c.date))_]
   ]
 ]
 
-#let languages = data.at("languages", default: ())
-#if languages.len() > 0 [
-  == #s.headings.languages
-  #for l in languages [- *#l.language*: #l.fluency]
+// Publications
+#let publications = data.at("publications", default: ())
+#if publications.len() > 0 [
+  == #locale.headings.publications
+  #for p in publications [
+    - #p.name. _#(p.publisher) #if "releaseDate" in p [ (#p.releaseDate.split("-").at(0)) ]_
+  ]
 ]
 
-#context [#metadata(counter(page).final().first()) <page-count>]
+// Languages
+#let l = data.at("languages", default: ())
+#if l.len() > 0 [
+  == #locale.headings.languages
+  #for language in l [- *#language.language* - #language.fluency]
+]

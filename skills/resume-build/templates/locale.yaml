@@ -1,0 +1,12 @@
+name: en
+present: Present
+months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+skill-levels: [Advanced, Proficient, Practical]
+headings:
+  summary: Summary
+  skills: Skills
+  work: Work experience
+  education: Education
+  certificates: Certification
+  languages: Languages
+  publications: Publications
