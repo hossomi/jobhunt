@@ -124,10 +124,16 @@ Update this section at the end of every step.
   - User cell fixed: Tenarai `Updated`. Reviewed by the user; job-scraper now returns the company names it is given.
   - Obsolete `.workspace/data/jobs.md`, `skill-ranking.md` and the `[search]` section of `.workspace/jobhunt.toml` deleted.
   - Note: the user edited `skills/init/SKILL.md` after the search changes; read it before touching init.
-- **Step 6 - implemented, awaiting review.** Nothing committed.
+- **Step 6 - done.** Reviewed by the user. Nothing committed.
   - `skills/jobs-skills/SKILL.md` (search, rank, rare skills, store with **replace**, report) and `rank.py` (`rank.py <jobs file> [--inactive <company>]...`: leaves out `ignored` jobs and inactive companies; `jobs` = % of counted jobs requiring the skill, rounded; equal % share a rank (1, 1, 3); names matched ignoring case and whitespace, most used spelling kept). `rare` is marked by the LLM (few jobs, e.g. <= 10%, but specialized and valuable). `tests/test_rank.py`: 10 tests, incl. fields and the `ignored` status vs `stores/STORE.md`. 54 tests passing.
   - User decision: only `required_skills` count (not `additional_skills`).
   - Real test (skill followed by hand: plugin skills load at session start): `senior-software-engineer-brazil-latam` 51 of 54 jobs counted (Pomelo `ignored`, Canonical inactive), 162 skills, 15 rare; `senior-backend-engineer-brazil` 56 jobs, 171 skills, 22 rare. WARN for < 50 jobs not triggered.
+  - After review: REST is not a baseline skill; added to the user's resumes (Backend, Advanced) and both PDFs rebuilt with the step 3 selections (2 pages each).
+- **Step 7 - implemented, awaiting review.** Nothing committed.
+  - `skills/jobs-match/SKILL.md` (search, match, store `match` only, report) and `match.py` (`match.py <resume yaml> <jobs file>`: candidate skills = `skills[].keywords` of all levels, read with `typst.eval`; match = required share + additional share / 5, rounded %, as in `stores/STORE.md`; an empty list's term is left out, `null` when both are empty; names matched ignoring case and whitespace). `tests/test_match.py`: 12 tests, incl. fields vs `stores/STORE.md`. 66 tests passing.
+  - Real test (followed by hand): `match` written for 54 + 56 jobs, only the Match % cells changed (checked per row), user cells kept (Tenarai applied, Pomelo ignored, EY note). Best: Tenarai 186% / 175%. One job without skills (Jobgether, `null`). Resume without REST vs with REST: exactly the jobs listing REST rose (11 and 27), none fell.
+  - Review: additional skills now add at most 20 points (additional share / 5), as the full share let jobs with few additional skills outrank better required matches. Stored `match` values still use the old formula until the next run.
+  - Observation: the additional term favored jobs with few additional skills (e.g. 2 of 2 adds 100 points), and alternatives stored as required skills (e.g. Java, Kotlin, Go) lower the required share (kept as is: precision is not a requirement for now).
 
 ## Verification (overall)
 - `.venv\Scripts\python -m unittest discover -s tests` after every step (scripts are pure functions over fixtures).
