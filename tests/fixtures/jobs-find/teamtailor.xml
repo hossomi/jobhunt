@@ -1,0 +1,14 @@
+<rss xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <item>
+      <title>Dev</title>
+      <link>https://acme.teamtailor.com/jobs/1</link>
+      <pubDate>Mon, 01 Jun 2026 10:00:00 +0000</pubDate>
+      <description>&lt;p&gt;Elixir&lt;/p&gt;</description>
+      <remoteStatus>fully</remoteStatus>
+      <tt:locations>
+        <tt:location><tt:city>Stockholm</tt:city><tt:country>Sweden</tt:country></tt:location>
+      </tt:locations>
+    </item>
+  </channel>
+</rss>

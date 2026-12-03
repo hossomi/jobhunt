@@ -15,16 +15,11 @@ locales = ["en", "pt"]
 [template]
 include_publications = false
 
-[search]
-roles = []
-hiring_locations = []
-max_post_age = 6 # months
-
 # Aggregators: searched for every role and hiring location. Remove a line to disable it.
 [sources.aggregators]
 gupy = "https://portal.gupy.io/api/job-search/jobs?jobName={role}&workplaceType=remote&limit=100&offset={offset}"
 linkedin = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords={role}&location={hiring_location}&f_WT=2&f_TPR=r{seconds}&start={start}"
-himalayas = "https://himalayas.app/jobs/api/search?q={role}&country={hiring_location}&sort=recent&page={page}"
+himalayas = "https://himalayas.app/jobs/api/search?q={role}&country={hiring_location}&seniority={seniority}&sort=recent&page={page}"
 
 # ATS job boards: used for companies whose careers URL is on that ATS.
 [sources.ats]

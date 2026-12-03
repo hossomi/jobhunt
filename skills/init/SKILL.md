@@ -1,6 +1,6 @@
 ---
 name: init
-description: Set up a jobhunt workspace - Python environment, search preferences (jobhunt.toml), data store and the initial list of companies. Use when starting with jobhunt or to change its settings. Safe to re-run.
+description: Set up a jobhunt workspace - Python environment, settings (jobhunt.toml), data store and the initial list of companies. Use when starting with jobhunt or to change its settings. Safe to re-run.
 ---
 
 # Initialize a jobhunt workspace
@@ -30,9 +30,6 @@ If `<root>/jobhunt.toml` exists, read it, show the current values and ask what t
 | `store`                    | Where to keep jobs, companies and the skill ranking.                        | `markdown`           |
 | `stores.markdown.data_dir` | (Markdown store only) Folder for the data files, relative to the root.      | `data`               |
 | `resume.locales`           | Resume locales (ISO 639-1 codes) to build PDFs in.                          | `en`, `pt`           |
-| `search.roles`             | Target roles. One or more job titles.                                       | None, required       |
-| `search.hiring_locations`  | Where can you be hired? One or more countries or regions.                   | None, required       |
-| `search.max_post_age`      | Ignore jobs posted more than how many months ago?                           | `6`                  |
 | `sources.aggregators`      | Which job aggregators to search? Any other endpoint URL can be added.       | All in the template. |
 | `sources.ats`              | Any other ATS to support? Give its job board endpoint URL.                  | All in the template. |
 
@@ -48,7 +45,7 @@ Never write contact info (phone, email, URLs) or other personal data except the 
 
 ## 3. Store init
 
-Read `${CLAUDE_PLUGIN_ROOT}/stores/STORE.md` and the selected store's `STORE.md`, then run the store's **init** operation.
+Read `${CLAUDE_PLUGIN_ROOT}/stores/STORE.md` and the selected store's `STORE.md`, then run the store's **init** operation without a search. Searches (role, hiring locations) are created by `/jobhunt:jobs-find`.
 
 ## 4. Companies
 

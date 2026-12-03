@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<workzag-jobs>
+  <position>
+    <id>42</id>
+    <name>Dev</name>
+    <office>Berlin</office>
+    <createdAt>2026-06-01T10:00:00+00:00</createdAt>
+    <jobDescriptions>
+      <jobDescription>
+        <name>Tasks</name>
+        <value><![CDATA[<p>Build</p>]]></value>
+      </jobDescription>
+    </jobDescriptions>
+  </position>
+</workzag-jobs>

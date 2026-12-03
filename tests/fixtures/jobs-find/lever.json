@@ -1,0 +1,19 @@
+[
+  {
+    "text": "Senior Engineer",
+    "hostedUrl": "https://jobs.lever.co/acme/1",
+    "workplaceType": "remote",
+    "categories": {
+      "location": "Brazil"
+    },
+    "createdAt": 1767225600000,
+    "descriptionPlain": "About us",
+    "lists": [
+      {
+        "text": "Requirements",
+        "content": "<li>Kotlin</li>"
+      }
+    ],
+    "additionalPlain": "Benefits"
+  }
+]

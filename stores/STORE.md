@@ -1,6 +1,6 @@
 # Store contract
 
-A store holds the job-related data of a workspace: companies, jobs and the skill ranking. It is the source of truth: skills always read the current records before computing, so user edits made in the store are picked up on the next run. Candidate data (profile, resumes, candidate skills) is never written to a store, except the per-job `match`.
+A store holds the job-related data of a workspace: companies, searches, and the jobs and skill ranking of each search. It is the source of truth: skills always read the current records before computing, so user edits made in the store are picked up on the next run. Candidate data (profile, resumes, candidate skills) is never written to a store, except the per-job `match`.
 
 The store is selected by `store` in `<root>/jobhunt.toml`:
 
@@ -25,9 +25,21 @@ Key: `name` (unique, matched ignoring case and repeated whitespace).
 | `active`      | Active      | boolean | user   | Default: `true`  | Whether the company is searched and counted.                                         |
 | `remarks`     | Remarks     | text    | system |                  | Business, country, area, founding date, employee reviews and other relevant remarks. |
 
+### Search
+
+Key: `name` (unique). A named search: its jobs and skill ranking are kept apart from other searches', so searches for different roles or locations never overwrite each other. Companies are shared by all searches.
+
+| Field              | Label            | Type    | Owner  | Values / default | Description                                                                                                                                       |
+| ------------------ | ---------------- | ------- | ------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`             | Name             | text    | system |                  | `<role>-<location 1>-<location 2>-...`, in lowercase, without accents, non-alphanumerics as `-` (e.g. `senior-software-engineer-brazil-latam`). |
+| `role`             | Role             | text    | system |                  | Target job title, with seniority.                                                                                                                 |
+| `hiring_locations` | Hiring locations | list    | system |                  | Countries or regions the candidate can be hired from (not the company's location).                                                                |
+| `max_post_age`     | Max post age     | integer | system | >= 1. Default: 1 | Weeks. Older postings are skipped.                                                                                                                |
+| `last_run`         | Last run         | date    | system |                  | Last time jobs were searched. Reruns only look for postings from this date on.                                                                    |
+
 ### Job
 
-Key: `url` (unique).
+Key: `url` (unique within a search). Belongs to a search.
 
 | Field               | Label             | Type    | Owner  | Values / default                                           | Description                                                                                                                    |
 | ------------------- | ----------------- | ------- | ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -47,7 +59,7 @@ Key: `url` (unique).
 
 ### Skill rank
 
-Key: `skill` (unique). No user fields, so it is always rewritten as a whole. Baseline skills (expected of any professional in the field, e.g. Git) are excluded.
+Key: `skill` (unique within a search). Belongs to a search. No user fields, so it is always rewritten as a whole. Baseline skills (expected of any professional in the field, e.g. Git) are excluded.
 
 | Field   | Label  | Type    | Owner  | Values / default | Description                        |
 | ------- | ------ | ------- | ------ | ---------------- | ---------------------------------- |
@@ -60,9 +72,9 @@ Key: `skill` (unique). No user fields, so it is always rewritten as a whole. Bas
 
 | Operation | Behavior                                                                                                                                                                   |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| init      | Create the entity containers (tables, databases) if missing. Idempotent.                                                                                                   |
+| init      | Create the entity containers (tables, databases) if missing. Idempotent. Without a search: companies and searches. With a search: its jobs and skill ranking.              |
 | read      | Read all records of an entity.                                                                                                                                             |
 | upsert    | Create records whose key is new (with defaults). For existing records, write only the system fields present in the input (`null` clears one); never overwrite user fields. |
 | replace   | Replace all records of an entity without user fields (skill rank).                                                                                                         |
 
-Each store document says how to perform these operations.
+Operations on jobs and skill ranks take the search name and only touch that search's records. Each store document says how to perform these operations.

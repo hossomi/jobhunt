@@ -1,0 +1,14 @@
+{
+  "jobs": [
+    {
+      "title": "Dev",
+      "companyName": "Acme",
+      "applicationLink": "https://himalayas.app/companies/acme/jobs/dev",
+      "locationRestrictions": [
+        "Brazil"
+      ],
+      "pubDate": 1767225600,
+      "description": "<p>Go</p>"
+    }
+  ]
+}

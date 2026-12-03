@@ -1,0 +1,23 @@
+{
+  "jobs": [
+    {
+      "title": "Engineer",
+      "jobUrl": "https://jobs.ashbyhq.com/acme/1",
+      "location": "Brazil",
+      "secondaryLocations": [
+        {
+          "location": "Mexico"
+        }
+      ],
+      "isRemote": true,
+      "publishedAt": "2026-11-02T12:00:00Z",
+      "descriptionPlain": "Rust",
+      "isListed": true
+    },
+    {
+      "title": "Hidden",
+      "jobUrl": "https://jobs.ashbyhq.com/acme/2",
+      "isListed": false
+    }
+  ]
+}

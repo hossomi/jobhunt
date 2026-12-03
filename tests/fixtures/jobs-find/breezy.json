@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Dev",
+    "url": "https://acme.breezy.hr/p/1",
+    "location": {
+      "name": "Remote",
+      "is_remote": true
+    },
+    "published_date": "2026-04-01T00:00:00.000Z"
+  }
+]

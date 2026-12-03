@@ -1,0 +1,13 @@
+{
+  "result": [
+    {
+      "id": "7",
+      "jobOpeningName": "Dev",
+      "location": {
+        "city": "Austin",
+        "state": "Texas"
+      },
+      "isRemote": false
+    }
+  ]
+}

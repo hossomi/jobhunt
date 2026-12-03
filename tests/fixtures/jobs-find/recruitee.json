@@ -1,0 +1,13 @@
+{
+  "offers": [
+    {
+      "title": "Dev",
+      "careers_url": "https://acme.recruitee.com/o/dev",
+      "location": "Remote",
+      "remote": true,
+      "published_at": "2026-07-01 10:00:00 UTC",
+      "description": "<p>A</p>",
+      "requirements": "<p>B</p>"
+    }
+  ]
+}

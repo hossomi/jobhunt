@@ -1,0 +1,14 @@
+{
+  "data": [
+    {
+      "name": "Dev Java",
+      "jobUrl": "https://acme.gupy.io/jobs/1",
+      "careerPageName": "Acme",
+      "city": "",
+      "country": "Brasil",
+      "workplaceType": "remote",
+      "publishedDate": "2026-11-10T13:00:00.000Z",
+      "description": "<p>Spring</p>"
+    }
+  ]
+}
