@@ -37,7 +37,6 @@ python -m venv .venv
 **Implementation plan, decisions and progress: [PLAN.md](PLAN.md).**
 - MUST read it before working.
 - MUST implement one step at a time and only when the user says to start it. update its progress section at the end of each step.
-- Personal test data paths are in `.workspace/TEST-DATA.md`.
 - Delete PLAN.md when finished.
 
 **All data used for integration testing, which might include personal data, MUST be in `.workspace/` and gitignored. Unit test fixtures may be in the test folder.**

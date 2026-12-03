@@ -138,7 +138,7 @@ def parse_args(argv):
 
 def check_files(paths):
     for path in paths:
-        parse_yaml(path)
+        parse_yaml(Path(path))
 
 
 def main():

@@ -134,8 +134,14 @@
 // Skills
 #if skills.len() > 0 [
   == #locale.headings.skills
-  #for (name, keywords) in skills.pairs() {
-    [*#name:* #keywords.flatten().join(", ") \ ]
+  #context {
+    let labels = skills.keys().map(name => [*#name:*~])
+    let width = calc.max(..labels.map(label => measure(label).width))
+    for (keywords, label) in skills.values().zip(labels) {
+      par(hanging-indent: width)[
+        #box(width: width, label)#keywords.flatten().join(", ")
+      ]
+    }
   }
 ]
 
@@ -161,7 +167,9 @@
   == #locale.headings.education
   #for e in education {
     let specification = ("studyType", "area").filter(it => it in e).map(it => e.at(it)).join(", ")
-    [- *#e.institution* #if specification != none { "- " + specification } _(#format-period(e.startDate, e.at("endDate", default: none)))_]
+    [
+      - *#e.institution* #if specification != none { "- " + specification } _(#format-period(e.startDate, e.at("endDate", default: none)))_
+    ]
   }
 ]
 

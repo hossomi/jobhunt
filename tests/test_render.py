@@ -66,6 +66,9 @@ class YamlTest(unittest.TestCase):
     def test_parse_yaml_missing(self):
         self.assertEqual(render.parse_yaml(PREVIEW / "missing.yaml"), {})
 
+    def test_check_files_accepts_str_paths(self):
+        render.check_files([str(PREVIEW / "data.yaml")])
+
     def test_parse_yaml_invalid(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.yaml"
