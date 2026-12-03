@@ -37,7 +37,7 @@ A posting is kept only if it passes all of these. Check them on the listing data
 - **Remote:** fully remote only. Skip hybrid and on-site postings, even in the hiring location.
 - **Role:** the title matches the search role or a variation with the same seniority (e.g. `Senior Software Developer` or `Senior Backend Engineer` for `senior software engineer`; not `Staff Software Engineer` or `Software Engineer II`). Titles may be in any language (e.g. `Desenvolvedor backend sênior`).
 - **Hiring location:** the posting allows hiring from a hiring location, directly or through a region containing it (e.g. `Worldwide`, `Anywhere`, `LATAM`, `Americas` for Brazil). Skip postings restricted to other places (e.g. `Remote - US only`), wherever the company is. Keep postings that don't say.
-- **Post age:** the posting date is the earliest date shown (creation, publication, update). Skip postings posted before the **cutoff**: today minus `max_post_age` weeks, or the search's `last_run` date if later (reruns only look for new postings). Keep postings without a date (`posted` empty); the known ones are dropped as duplicates.
+- **Post age:** the posting date is the earliest date shown (creation, publication, update). Skip postings posted before the **cutoff**: today minus `max_post_age` weeks, or the search's `last_run` date if later (reruns only look for new postings). Keep postings without a date (`posted` empty); the known ones are dropped as duplicates. For aggregator postings, use the aggregator's date, even if it may be a few days after the original's (e.g. Himalayas).
 - **Open:** skip closed or expired postings.
 
 ## Titles
@@ -92,9 +92,9 @@ Fetching many sites prompts for permission on each new domain, also inside subag
   - `{seniority}`: the role's seniority, as the source names it. Himalayas: `Entry-level`, `Mid-level`, `Senior`, `Manager`, `Director`, `Executive`. Leave the parameter out if none fits.
   - `{offset}`, `{start}`, `{page}`: pagination; `{seconds}`: seconds since the cutoff.
 - Skip postings of inactive companies.
-- **Companies without an API:** send their careers pages to `job-scraper` agents (up to about 5 companies each, in parallel), with the filters, the page limit, `<temp dir>/texts` and a unique prefix per agent.
+- **Companies without an API:** send their names and careers pages to `job-scraper` agents (up to about 5 companies each, in parallel), with the filters, the page limit, `<temp dir>/texts` and a unique prefix per agent.
 - Apply the [filters](#filters) and drop known postings.
-- **Aggregator postings:** prefer the original posting. If the company is stored with a known ATS, use the posting from its board. Otherwise use the original posting URL when the aggregator gives one (e.g. an apply link to an ATS). Postings of the same role at the same company with nearly the same text, from one or several sources, are one posting.
+- **Aggregator postings:** prefer the original posting. If the company is stored with a known ATS, use the posting from its board. Otherwise use the original posting URL when the aggregator gives one (e.g. an apply link to an ATS). Postings of the same role at the same company with nearly the same text, from one or several sources, are one posting. So are postings with identical text under different company names (e.g. a brand and its parent company): keep the one whose company is stored, otherwise the first.
 - **Missing texts:** for kept records without `text_file`, get the posting text: LinkedIn posting pages (`https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/<id>`) through curl and `parse.py linkedin --url <posting page url>`; others through `job-scraper` with the posting URLs.
 - Normalize the [titles](#titles).
 - If a source fails (blocked, login, no postings), note it for the report and continue.
@@ -123,6 +123,7 @@ Briefly:
 - Search name and filters.
 - New postings per source (companies and aggregators), and the total in the search.
 - Sources and pages that failed, needed login or were skipped, and why.
+- Careers pages only partly read (e.g. lists loaded by script or behind "load more"): WARN that some of their postings may be missing and the user may check them by hand.
 - Careers URLs and websites filled in, and companies created.
 - Company profiles written and failed.
 - Paid usage reported by the tools (e.g. scraping credits), if any.
