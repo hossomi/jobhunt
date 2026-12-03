@@ -86,6 +86,6 @@ A render-ready YAML in one locale: a copy of the [YAML resume](#yaml-resume), sa
 
 - MUST be generated from the original YAML resume, with only the changes listed below:
   - Drop the low-level skills, keeping only the two top levels from the locale `skill-levels` list. CONFIRM with the user.
-  - Append the years of a long track record (5+ years) to a skill keyword (e.g. `Java (8+ years)`). Count from the start of the first experience to the end of the last experience (today if current) whose `keywords` include it.
+  - Append the years of a long track record (5+ years) to a skill keyword (e.g. `Java (8+ years)`). Count from the start of the first experience to the end of the last experience (today if current) whose `keywords` include it. CONFIRM with the user which skills to append it to.
   - Drop least relevant highlights to keep the highlight and page limits as stated in [PDF resume rules](#pdf-resumes). PREFER dropping from oldest work experiences first. MAY drop entire work experiences if the page count exceeds the allowed limit even when all highlights are within limits.
 - Never add content that is not in the YAML resume.
