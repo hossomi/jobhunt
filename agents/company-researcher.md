@@ -19,7 +19,7 @@ For each company, find:
 - **Founded:** year.
 - **Size:** approximate number of employees, if available.
 - **Reviews:** employee review rating and source (e.g. Glassdoor 4.1/5), and any recurring positives and negatives.
-- **Careers page** (if not given): the official page listing its open jobs. Prefer its ATS job board when the careers page links to one (e.g. `job-boards.greenhouse.io/<board>`, `jobs.lever.co/<company>`, `jobs.ashbyhq.com/<board>`, `<company>.gupy.io`).
+- **Careers page** (if not given): search the web for `<company> careers` and take the official page listing its open jobs. Never guess URLs. Prefer its ATS job board when the careers page links to one (e.g. `job-boards.greenhouse.io/<board>`, `jobs.lever.co/<company>`, `jobs.ashbyhq.com/<board>`, `<company>.gupy.io`).
 
 Rules:
 - Use sources about this exact company: check the website domain matches. If several companies share the name and you can't tell which one it is, say so instead of guessing.

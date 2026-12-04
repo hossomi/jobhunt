@@ -11,7 +11,7 @@ The store is selected by `store` in `<root>/jobhunt.toml`:
 
 ## Data model
 
-Records are JSON objects using the field names below. Owner `system` fields are written by skills; owner `user` fields belong to the user and are never overwritten by skills (they only get their default when a record is created). Empty values (`null`, `""`, `[]`) mean "no value".
+Records are JSON objects using the field names below. Owner `system` fields are written by skills; owner `user` fields belong to the user and are never overwritten by skills (they only get their default when a record is created). The one exception is `/jobhunt:jobs-apply`, which writes a job's `status`, `updated` and `notes` as the user tells it, and may replace a job's `url` with its original posting's (same record, updated in place). Empty values (`null`, `""`, `[]`) mean "no value".
 
 ### Company
 
@@ -41,21 +41,21 @@ Key: `name` (unique). A named search: its jobs and skill ranking are kept apart 
 
 Key: `url` (unique within a search). Belongs to a search.
 
-| Field               | Label             | Type    | Owner  | Values / default                                           | Description                                                                                                                    |
-| ------------------- | ----------------- | ------- | ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `title`             | Title             | text    | system |                                                            | Job title as posted.                                                                                                           |
-| `url`               | URL               | text    | system |                                                            | Posting URL.                                                                                                                   |
-| `company`           | Company           | text    | system |                                                            | Company `name`.                                                                                                                |
-| `location`          | Location          | text    | system |                                                            | Location or hiring region as posted.                                                                                           |
-| `remote`            | Remote            | boolean | system |                                                            | Fully remote.                                                                                                                  |
-| `posted`            | Posted            | date    | system |                                                            | Posting date, if announced.                                                                                                    |
-| `summary`           | Summary           | text    | system |                                                            | Job summary (1-2 short sentences).                                                                                             |
-| `required_skills`   | Required skills   | list    | system |                                                            | Required hard skills (includes all alternatives).                                                                              |
-| `additional_skills` | Additional skills | list    | system |                                                            | Additional "nice-to-have" skills.                                                                                              |
-| `match`             | Match %           | integer | system | 0 to 120. > 100 if the candidate has additional skills.    | (Required skills the candidate has) / (required skills) + (additional skills the candidate has) / (additional skills) / 5      |
-| `status`            | Status            | choice  | user   | `new` (default), `applied`, `completed`, `ignored`         | Review status. `completed` means the process ended, most likely in rejection. `ignored` means the candidate is not interested. |
-| `updated`           | Updated           | date    | user   |                                                            | Last update (recruiter replied, interview done, etc).                                                                          |
-| `notes`             | Notes             | text    | user   |                                                            | Candidate notes.                                                                                                               |
+| Field               | Label             | Type    | Owner  | Values / default                                        | Description                                                                                                                                                                                   |
+| ------------------- | ----------------- | ------- | ------ | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`             | Title             | text    | system |                                                         | Job title as posted.                                                                                                                                                                          |
+| `url`               | URL               | text    | system |                                                         | Posting URL.                                                                                                                                                                                  |
+| `company`           | Company           | text    | system |                                                         | Company `name`.                                                                                                                                                                               |
+| `location`          | Location          | text    | system |                                                         | Location or hiring region as posted.                                                                                                                                                          |
+| `remote`            | Remote            | boolean | system |                                                         | Fully remote.                                                                                                                                                                                 |
+| `posted`            | Posted            | date    | system |                                                         | Posting date, if announced.                                                                                                                                                                   |
+| `summary`           | Summary           | text    | system |                                                         | Job summary (1-2 short sentences), with the salary when the posting states it.                                                                                                                |
+| `required_skills`   | Required skills   | list    | system |                                                         | Required hard skills (includes all alternatives).                                                                                                                                             |
+| `additional_skills` | Additional skills | list    | system |                                                         | Additional "nice-to-have" skills.                                                                                                                                                             |
+| `match`             | Match %           | integer | system | 0 to 120. > 100 if the candidate has additional skills. | (Required skills the candidate has) / (required skills) + (additional skills the candidate has) / (additional skills) / 5. Skills of the lower half of the resume skill levels count as half. |
+| `status`            | Status            | choice  | user   | `new` (default), `applied`, `completed`, `ignored`      | Review status. `completed` means the process ended, most likely in rejection. `ignored` means the candidate is not interested.                                                                |
+| `updated`           | Updated           | date    | user   |                                                         | Last update (recruiter replied, interview done, etc).                                                                                                                                         |
+| `notes`             | Notes             | text    | user   |                                                         | Candidate notes.                                                                                                                                                                              |
 
 ### Skill rank
 
@@ -70,11 +70,11 @@ Key: `skill` (unique within a search). Belongs to a search. No user fields, so i
 
 ## Operations
 
-| Operation | Behavior                                                                                                                                                                   |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| init      | Create the entity containers (tables, databases) if missing. Idempotent. Without a search: companies and searches. With a search: its jobs and skill ranking.              |
-| read      | Read all records of an entity.                                                                                                                                             |
-| upsert    | Create records whose key is new (with defaults). For existing records, write only the system fields present in the input (`null` clears one); never overwrite user fields. |
-| replace   | Replace all records of an entity without user fields (skill rank).                                                                                                         |
+| Operation | Behavior                                                                                                                                                                                     |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| init      | Create the entity containers (tables, databases) if missing. Idempotent. Without a search: companies and searches. With a search: its jobs and skill ranking.                                |
+| read      | Read all records of an entity.                                                                                                                                                               |
+| upsert    | Create records whose key is new (with defaults). For existing records, write only the system fields present in the input (`null` clears one); never overwrite user fields (except as above). |
+| replace   | Replace all records of an entity without user fields (skill rank).                                                                                                                           |
 
 Operations on jobs and skill ranks take the search name and only touch that search's records. Each store document says how to perform these operations.

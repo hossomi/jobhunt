@@ -32,5 +32,5 @@ Each file holds a single Markdown table whose header uses the field labels of th
 | replace   | Rewrite the table with the new rows (`skill_rank` only), keeping the text around it.                                                                                                                                                                           |
 
 - Edit rows in place; do not rewrite a whole file just to change some rows.
-- MUST NOT change user-owned cells of existing rows, extra columns added by the user, row order or the text around the table.
+- MUST NOT change user-owned cells of existing rows (except the job cells written by `/jobhunt:jobs-apply`, see the [store contract](../STORE.md#data-model)), extra columns added by the user, row order or the text around the table.
 - Validate before writing: values follow the data model (choices, types, ranges); required keys are present. If a record is invalid, fix it or skip it and tell the user.

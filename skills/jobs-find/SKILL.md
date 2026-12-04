@@ -75,7 +75,7 @@ Fetching many sites prompts for permission on each new domain, also inside subag
 ### 3. Companies
 
 - **read** the companies and keep the active ones.
-- For each one without a `careers_url` (or `website`) and without `remarks` (added by the user and not profiled yet), search the web for its official careers page (prefer its own domain or its ATS board). Companies created by this skill get their careers page from their profile (step 7); if none was found, they are only searched through the aggregators. If several companies match the name, ASK which one. **upsert** what you found.
+- For each one without a `careers_url` (or `website`) and without `remarks` (added by the user and not profiled yet), search the web for `<name> careers` and take its official careers page (prefer its own domain or its ATS board). Never guess URLs. Companies created by this skill get their careers page from their profile (step 7); if none was found, they are only searched through the aggregators. If several companies match the name, ASK which one. **upsert** what you found.
 - Find the ATS of each company: from the `careers_url` host (e.g. `job-boards.greenhouse.io/<board>`, `jobs.lever.co/<company>`, `jobs.ashbyhq.com/<board>`, `<company>.recruitee.com`), or from the ATS links on its careers page. When the careers page is on the company's own domain and uses an ATS from `[sources.ats]`, set `careers_url` to the ATS board URL.
 
 ### 4. Jobs
@@ -108,6 +108,7 @@ Fetching many sites prompts for permission on each new domain, also inside subag
 
 - **upsert** the new jobs in the search: `title`, `url`, `company`, `location`, `remote`, `posted`, `summary`, `required_skills`, `additional_skills`. Never write `match` (see `/jobhunt:jobs-match`) or user fields.
 - **upsert** a company for each new job whose company is not stored: `name`, plus `careers_url` when the job came from an ATS board.
+- **upsert** the `careers_url` of stored companies without one when a new job's original posting is on the company's ATS board: the board URL (e.g. `job-boards.greenhouse.io/<board>`), not the posting's.
 - **upsert** the search's `last_run` with today's date.
 - If no posting passed the filters, write no jobs and say so.
 

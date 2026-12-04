@@ -26,6 +26,7 @@ The jobs, skill ranking and company profiles are kept in a **store** that you ca
 - `jobs-find`: find jobs from curated company careers pages and aggregators, and generate short profiles of their companies.
 - `jobs-skills`: rank hard skills most required by jobs.
 - `jobs-match`: match jobs against the candidate's skills.
+- `jobs-apply`: review new jobs one at a time.
 
 ## Requirements
 
