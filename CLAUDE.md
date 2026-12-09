@@ -16,7 +16,6 @@ Claude plugin.
 
 | Folder            | Description                                                                         |
 | ----------------- | ----------------------------------------------------------------------------------- |
-| `.claude-plugin/` | Marketplace manifest (the repo is its own marketplace).                             |
 | `plugin/`         | The published plugin (`${CLAUDE_PLUGIN_ROOT}`). Only files in it are installed.     |
 | `plugin/skills/`  | Plugin skills.                                                                      |
 | `plugin/agents/`  | Plugin agents.                                                                      |

@@ -30,7 +30,6 @@ Sympla (inhire, custom page). Plus aggregator Himalayas (public API).
 
 ## Repo layout (`D:\Projetos\jobhunt`)
 ```
-.claude-plugin/marketplace.json              # repo is its own marketplace; plugin source "./plugin"
 plugin/                                      # published plugin; only this folder is installed
   .claude-plugin/plugin.json                 # name "jobhunt"
   skills/<skill>/SKILL.md (+ templates/, references)
@@ -151,6 +150,7 @@ Update this section at the end of every step.
   - Install test done on 2026-12-09 (WSL Claude Code, path `/mnt/d/Projetos/jobhunt`; install from Windows with `D:\Projetos\jobhunt` not tested): `claude plugin validate` passes for the marketplace and the plugin (6 skills, 3 agents; warnings: no `author`, no marketplace `description`; plugin directory checks: no LICENSE, no icon). In `.workspace/install-test/`, `claude plugin marketplace add /mnt/d/Projetos/jobhunt --scope project` + `claude plugin install jobhunt@jobhunt --scope project` wrote only `.claude/settings.json` there. Install copied `plugin/` to `~/.claude/plugins/cache/jobhunt/jobhunt/0.1.0/`: `.claude-plugin/`, `agents/`, `skills/`, `stores/`, `requirements.txt`; no `tests/`, `PLAN.md`, `CLAUDE.md`, `.vscode/`. `/jobhunt:init` in a new session there (Markdown store): `.jobhunt/.venv` with typst 0.15.2, `jobhunt.toml`, `jobhunt.local.toml`, `data/searches.md`, `data/companies.md` (1 company).
   - Issue found: the installed copy also has `__pycache__/*.pyc` from 4 skills (running the tests writes them into `plugin/`; install copies gitignored files too). Not fixed.
   - Manifests filled in. `marketplace.json`: owner `hossomi` (with a GitHub URL) and a description; the entry has only `name` and `source`. `plugin.json`: `displayName`, version `0.1.0` (pinned, bumped by hand), author, homepage and repository `https://github.com/hossomi/jobhunt`, license MIT. `LICENSE` at the repo root. The README moved to `plugin/README.md`; the root README is a short pointer to it, because symlinks out of the plugin folder are rejected.
+  - Local marketplace removed (2026-12-09): `.claude-plugin/marketplace.json` deleted; the plugin will be published to an online marketplace.
   - To do: write the README usage/customization docs (in `plugin/README.md`).
 
 ## Verification (overall)
