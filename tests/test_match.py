@@ -7,7 +7,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent / "plugin"
 
 spec = importlib.util.spec_from_file_location("match", ROOT / "skills" / "jobs-match" / "match.py")
 match = importlib.util.module_from_spec(spec)

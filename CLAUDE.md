@@ -14,12 +14,16 @@ Claude plugin.
 
 ## Structure
 
-| Folder    | Description                   |
-| --------- | ----------------------------- |
-| `skills/` | Plugin skills.                |
-| `agents/` | Plugin agents.                |
-| `stores/` | Supported data stores.        |
-| `tests/`  | Tests. MUST NOT be published. |
+| Folder            | Description                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `.claude-plugin/` | Marketplace manifest (the repo is its own marketplace).                             |
+| `plugin/`         | The published plugin (`${CLAUDE_PLUGIN_ROOT}`). Only files in it are installed.     |
+| `plugin/skills/`  | Plugin skills.                                                                      |
+| `plugin/agents/`  | Plugin agents.                                                                      |
+| `plugin/stores/`  | Supported data stores.                                                              |
+| `tests/`          | Tests. MUST NOT be published, so it stays outside `plugin/`.                        |
+
+Paths in rules and skills (e.g. `stores/STORE.md`) are relative to `plugin/`.
 
 ## Conventions
 
@@ -30,8 +34,8 @@ Claude plugin.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python -m unittest discover -s tests
+.venv\Scripts\pip install -r plugin\requirements.txt
+.venv\Scripts\python -X pycache_prefix=.venv\pycache -m unittest discover -s tests
 ```
 
 **Implementation plan, decisions and progress: [PLAN.md](PLAN.md).**

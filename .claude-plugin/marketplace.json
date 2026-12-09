@@ -1,13 +1,14 @@
 {
   "name": "jobhunt",
   "owner": {
-    "name": "jobhunt"
+    "name": "hossomi",
+    "url": "https://github.com/hossomi"
   },
+  "description": "Marketplace for the jobhunt plugin.",
   "plugins": [
     {
       "name": "jobhunt",
-      "source": "./",
-      "description": "Build resumes, find jobs from curated sources and match jobs to your best skills."
+      "source": "./plugin"
     }
   ]
 }

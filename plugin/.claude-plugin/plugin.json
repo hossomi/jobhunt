@@ -1,0 +1,14 @@
+{
+  "name": "jobhunt",
+  "displayName": "Job Hunt",
+  "version": "0.1.0",
+  "description": "Build resumes, find jobs from curated sources and match jobs to your best skills.",
+  "author": {
+    "name": "hossomi",
+    "url": "https://github.com/hossomi"
+  },
+  "homepage": "https://github.com/hossomi/jobhunt",
+  "repository": "https://github.com/hossomi/jobhunt",
+  "license": "MIT",
+  "keywords": ["jobs", "resume", "career", "job-search"]
+}

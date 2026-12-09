@@ -30,16 +30,17 @@ Sympla (inhire, custom page). Plus aggregator Himalayas (public API).
 
 ## Repo layout (`D:\Projetos\jobhunt`)
 ```
-.claude-plugin/plugin.json            # name "jobhunt"
-.claude-plugin/marketplace.json       # repo is its own marketplace
-skills/<skill>/SKILL.md (+ templates/, references)
-agents/job-scraper.md, company-researcher.md, skill-extractor.md   # model: haiku; job-scraper only for pages without API
-skills/<skill>/*.py                   # single-file stdlib scripts only where exact results matter (parse.py, rank.py, match.py)
-stores/STORE.md                       # data model (field tables) + store operations
-stores/markdown/STORE.md              # Markdown tables store; reads and writes done by the LLM
-stores/notion/STORE.md            # Notion store via the Notion MCP (mapping table + operations)
-requirements.txt                      # typst
-tests/  (unittest) + tests/fixtures/  # synthetic data only
+.claude-plugin/marketplace.json              # repo is its own marketplace; plugin source "./plugin"
+plugin/                                      # published plugin; only this folder is installed
+  .claude-plugin/plugin.json                 # name "jobhunt"
+  skills/<skill>/SKILL.md (+ templates/, references)
+  agents/job-scraper.md, company-researcher.md, skill-extractor.md   # model: haiku; job-scraper only for pages without API
+  skills/<skill>/*.py                        # single-file stdlib scripts only where exact results matter (parse.py, rank.py, match.py)
+  stores/STORE.md                            # data model (field tables) + store operations
+  stores/markdown/STORE.md                   # Markdown tables store; reads and writes done by the LLM
+  stores/notion/STORE.md                     # Notion store via the Notion MCP (mapping table + operations)
+  requirements.txt                           # typst
+tests/  (unittest) + tests/fixtures/         # synthetic data only; outside plugin/ so never installed
 .workspace/  (gitignored)             # jobhunt.toml, jobhunt.local.toml, profile.md, .venv/, resumes/, data/
 README.md  CLAUDE.md  .gitignore
 ```
@@ -93,8 +94,8 @@ Skills are tested on the Markdown store (no external setup); the Notion store ge
 6. **`/jobhunt:jobs-skills`** - read jobs excluding not-interested jobs/companies -> `rank.py` -> replace skill ranking. Verify: unit tests on fixtures; test that `rank.py` fields match `stores/STORE.md`; marking a company not interested changes counts on re-run.
 7. **`/jobhunt:jobs-match`** - candidate skills from the canonical YAML resume (parsed with `typst.eval`, no YAML dependency) + stored jobs -> `match.py` -> `match` (only candidate-related value written). Verify: unit tests (100%, 0%, case/whitespace-insensitive names); test that `match.py` fields match `stores/STORE.md`; rebuilding the resume with a new skill raises affected matches.
 8. **`/jobhunt:jobs-apply`** (replaces the dropped `/jobhunt:run` orchestrator; the other skills are run one by one) - interactive review of a search's jobs, one at a time; applies to nothing itself. Queue: `new` jobs of active companies, highest `match` first, leaving out jobs skipped today (`updated` = today). Per job: company summary (from `remarks`), job summary, required and additional skills, match % with the skills the candidate has (from the canonical YAML resume), Claude's opinion considering the candidate's profile (chances, company, job; go for it or better not) and the link to apply (`url`). The user may ask questions or discuss the job, then says what they will do or did: skip for later (status stays `new`), ignore (`ignored`) or applied (`applied`); each sets `updated` to today and is upserted at once (`notes` only when the user asks). Only skill that writes user fields, and only on the user's word: the upsert rule in `stores/STORE.md` gets this exception. No script. Verify: real test on the Markdown store - only the decided jobs' `status`/`updated`/`notes` cells change; ignored and applied jobs, jobs skipped today and jobs of inactive companies are not shown again.
-9. **Notion store** - add Notion MCP (`claude mcp add --transport http notion https://mcp.notion.com/mcp`, you do OAuth); spike: inspect MCP tool outputs, confirm top-level page creation and access scope; write `STORE.md`. MCP only (no REST fallback). Verify: `init` with `store = "notion"` creates "Job Hunt" + 3 DBs; `init`, `jobs-find`, `jobs-skills`, `jobs-match` and `jobs-apply` give the same results as Markdown; Notion edits picked up on re-run.
-10. **Packaging** - `/plugin marketplace add D:\Projetos\jobhunt` + `/plugin install jobhunt@jobhunt` in a fresh folder; exclude `tests/` from the published plugin (method to be determined); README usage/customization docs. Verify: fresh install -> `/jobhunt:init` works with both stores; installed plugin has no `tests/`.
+9. **Packaging** (swapped with the Notion store) - `/plugin marketplace add D:\Projetos\jobhunt` + `/plugin install jobhunt@jobhunt` in a fresh folder; exclude `tests/` from the published plugin (method to be determined); README usage/customization docs. Verify: fresh install -> `/jobhunt:init` works with the Markdown store; installed plugin has no `tests/`.
+10. **Notion store** - add Notion MCP (`claude mcp add --transport http notion https://mcp.notion.com/mcp`, you do OAuth); spike: inspect MCP tool outputs, confirm top-level page creation and access scope; write `STORE.md`. MCP only (no REST fallback). Verify: `init` with `store = "notion"` creates "Job Hunt" + 3 DBs; `init`, `jobs-find`, `jobs-skills`, `jobs-match` and `jobs-apply` give the same results as Markdown; Notion edits picked up on re-run; fresh install -> `/jobhunt:init` works with the Notion store.
 
 ## Progress
 Update this section at the end of every step.
@@ -129,12 +130,12 @@ Update this section at the end of every step.
   - User decision: only `required_skills` count (not `additional_skills`).
   - Real test (skill followed by hand: plugin skills load at session start): `senior-software-engineer-brazil-latam` 51 of 54 jobs counted (Pomelo `ignored`, Canonical inactive), 162 skills, 15 rare; `senior-backend-engineer-brazil` 56 jobs, 171 skills, 22 rare. WARN for < 50 jobs not triggered.
   - After review: REST is not a baseline skill; added to the user's resumes (Backend, Advanced) and both PDFs rebuilt with the step 3 selections (2 pages each).
-- **Step 7 - implemented, awaiting review.** Nothing committed.
+- **Step 7 - done.** Committed.
   - `skills/jobs-match/SKILL.md` (search, match, store `match` only, report) and `match.py` (`match.py <resume yaml> <jobs file>`: candidate skills = `skills[].keywords` of all levels, read with `typst.eval`; match = required share + additional share / 5, rounded %, as in `stores/STORE.md`; an empty list's term is left out, `null` when both are empty; names matched ignoring case and whitespace). `tests/test_match.py`: 12 tests, incl. fields vs `stores/STORE.md`. 66 tests passing.
   - Real test (followed by hand): `match` written for 54 + 56 jobs, only the Match % cells changed (checked per row), user cells kept (Tenarai applied, Pomelo ignored, EY note). Best: Tenarai 186% / 175%. One job without skills (Jobgether, `null`). Resume without REST vs with REST: exactly the jobs listing REST rose (11 and 27), none fell.
   - Review: additional skills now add at most 20 points (additional share / 5), as the full share let jobs with few additional skills outrank better required matches. Stored `match` values still use the old formula until the next run.
   - Observation: the additional term favored jobs with few additional skills (e.g. 2 of 2 adds 100 points), and alternatives stored as required skills (e.g. Java, Kotlin, Go) lower the required share (kept as is: precision is not a requirement for now).
-- **Step 8 - implemented, real test done, open points to discuss.** Nothing committed.
+- **Step 8 - done.** Committed.
   - `skills/jobs-apply/SKILL.md` (search, queue, review, report). Queue: `new` jobs of active companies, `updated` not today, by `match` then `posted`. Message format agreed with the user on the Elo job: header with match, posted and location; Company, Job, Skills (lists with ✅/❌ from the resume skills only), Opinion (free-form paragraph, no retelling of the resume, verdict in bold), Apply link; in the session's language, with an emoji per section. Decisions: skip for later (`new`), ignore (`ignored`), applied (`applied`), each with `updated` = today, upserted at once; on ignore or applied, anything else the user says with the decision goes to `notes`; otherwise `notes` only when asked.
   - Real test (followed by hand) on `senior-backend-engineer-brazil`, 5 jobs on 2026-12-03: Jobbol -> PeoplePRO ignored (job details updated from the original posting on Jobbol, match 100 -> 47, PeoplePRO added as inactive company), Elo applied, Tenarai applied, Startaideia applied (note), Grow UP HR ignored. Decisions also written to the same job in `senior-software-engineer-brazil-latam` (same URL, or same posting under another LinkedIn URL).
   - Decisions after the test: same job in other searches is not checked. Following LinkedIn's apply link automatically dropped (guest pages hide the external apply URL behind sign-in; 9 of 11 sampled jobs apply offsite); instead the user gives the original posting's URL and jobs-apply rebuilds the job from it ("Original posting" section: read, extract per skill-extractor rules, match.py, company-researcher for a new company, `url` replaced in place; `stores/STORE.md` exception extended). Salary: skill-extractor ends the `summary` with the salary when the posting states it (no new field); jobs-apply searches the role's salary and adds a "💵 Salary." line only when a reliable source is found, silent otherwise. Employee reviews: company-researcher `remarks` are enough; more on request.
@@ -144,6 +145,13 @@ Update this section at the end of every step.
   - Match weighs skill levels: `match.py` takes `--locale <workspace>/locales/en.yaml` (required) and counts skills of the lower half of its `skill-levels` (e.g. `Practical`) as half; a skill at several levels counts at its highest. jobs-apply shows them with 🟡 instead of ✅. jobs-match, jobs-apply and `stores/STORE.md` updated; `tests/test_match.py` covers the weights and the real locale's levels. Match % recomputed by hand on both searches after this and the C#/AWS S3 resume change (36 and 32 jobs changed; only Match % cells).
   - Open for jobs-find: aggregators may show a refreshed posting date (Himalayas showed 2026-11-30 for a Sezzle posting first published 2025-11-28). LinkedIn's remote filter is not reliable (Inter's on-site job came in as remote) and guest pages may not show the workplace type: accepted as is.
   - User-field exception for `jobs-apply` added to `stores/STORE.md` and `stores/markdown/STORE.md`; README lists the skill; jobs-match report points to it. 67 tests passing (no script in this step).
+- **Steps 9 and 10 swapped** (2026-12-08): packaging first, Notion store last.
+- **Step 9 - in progress.**
+  - Install copies the whole plugin folder to `cache/<marketplace>/<plugin>/<version>/`. There's no ignore file or file list, and files outside the plugin folder aren't copied. A local-path marketplace loads the plugin in place. Decision: the plugin moved to `plugin/` (`.claude-plugin/plugin.json`, `skills/`, `agents/`, `stores/`, `requirements.txt`) and `marketplace.json` stays at the root with source `./plugin`. `tests/`, `PLAN.md`, `CLAUDE.md` and `.vscode/` stay outside. Skills only use `${CLAUDE_PLUGIN_ROOT}`, so they didn't change. Tests point `ROOT` at `plugin/`. 73 tests passing.
+  - Install test done on 2026-12-09 (WSL Claude Code, path `/mnt/d/Projetos/jobhunt`; install from Windows with `D:\Projetos\jobhunt` not tested): `claude plugin validate` passes for the marketplace and the plugin (6 skills, 3 agents; warnings: no `author`, no marketplace `description`; plugin directory checks: no LICENSE, no icon). In `.workspace/install-test/`, `claude plugin marketplace add /mnt/d/Projetos/jobhunt --scope project` + `claude plugin install jobhunt@jobhunt --scope project` wrote only `.claude/settings.json` there. Install copied `plugin/` to `~/.claude/plugins/cache/jobhunt/jobhunt/0.1.0/`: `.claude-plugin/`, `agents/`, `skills/`, `stores/`, `requirements.txt`; no `tests/`, `PLAN.md`, `CLAUDE.md`, `.vscode/`. `/jobhunt:init` in a new session there (Markdown store): `.jobhunt/.venv` with typst 0.15.2, `jobhunt.toml`, `jobhunt.local.toml`, `data/searches.md`, `data/companies.md` (1 company).
+  - Issue found: the installed copy also has `__pycache__/*.pyc` from 4 skills (running the tests writes them into `plugin/`; install copies gitignored files too). Not fixed.
+  - Manifests filled in. `marketplace.json`: owner `hossomi` (with a GitHub URL) and a description; the entry has only `name` and `source`. `plugin.json`: `displayName`, version `0.1.0` (pinned, bumped by hand), author, homepage and repository `https://github.com/hossomi/jobhunt`, license MIT. `LICENSE` at the repo root. The README moved to `plugin/README.md`; the root README is a short pointer to it, because symlinks out of the plugin folder are rejected.
+  - To do: write the README usage/customization docs (in `plugin/README.md`).
 
 ## Verification (overall)
 - `.venv\Scripts\python -m unittest discover -s tests` after every step (scripts are pure functions over fixtures).

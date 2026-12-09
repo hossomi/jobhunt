@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent / "plugin"
 SKILL = ROOT / "skills" / "resume-build"
 TEMPLATE = SKILL / "templates" / "basic.typ"
 PREVIEW = SKILL / "templates" / "preview"

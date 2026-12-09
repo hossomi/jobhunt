@@ -6,7 +6,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent / "plugin"
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "jobs-find"
 
 spec = importlib.util.spec_from_file_location("parse", ROOT / "skills" / "jobs-find" / "parse.py")
